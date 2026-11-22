@@ -33,6 +33,8 @@ We took a cautious path that could still move quickly. We built a rescue tool fr
 
 Implementing the new tool was only possible because we had a significant part of driver code developed for an unreleased aggregator. This code was already able to parse and spend TibetSwap v2 pairs and had working simulator tests. The final tool was also tested through unit tests, full simulator runs, as well as rescues on smaller TVL pairs before being used on the biggest pairs of the protocol.
 
+Clarification (updated 22 November 2026): After further questions from the community, I would like to clarify that "we" is used somewhat ambiguously in the paragraphs above to refer to both everyone in the war room and to the TibetSwap team, which is only me (but "we" is usually used in TibetSwap communication). The rescue tool has been built, reviewed, and tested entirely on my laptop. I am grateful to the people in the war room for their invaluable advice around strategy and communications.
+
 
 ## Timeline
 
