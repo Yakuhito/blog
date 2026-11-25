@@ -86,3 +86,5 @@ Additionally, we would like to thank more parties for assistance in incident res
  - [nftprofetmaster](https://x.com/nftprofetmaster)
 
 Lastly, we would like to thank all parties contributing to make the protocol secure, and specifically to [Chia Network, Inc.](https://www.chia.net/) for their additional support to make users whole.
+
+yakuhito, over.
