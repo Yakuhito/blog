@@ -36,7 +36,7 @@ layout: default
         {% unless item.url == page.url %}
         <li class="post">
           <span class="special-colour">>> </span>
-          <a href="{{ item.url }}">{{ item.title }}</a>
+          <a href="{{ item.url }}" class="post-entry">{{ item.title }}</a>
         </li>
         {% endunless %}
         {% endfor %}
