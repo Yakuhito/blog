@@ -11,10 +11,13 @@
 
     <link rel="stylesheet" type="text/css" href="{{ site.baseurl }}/style.css" />
     <link rel="alternate" type="application/rss+xml" title="{{ site.name }} - {{ site.tagline }}" href="{{ site.baseurl }}/feed.xml" />
+    {% assign mirror_slug = page.url | remove_first: '/' | remove: '/' %}
+    {% if page.layout == 'post' or page.layout == 'countdown' or page.url == '/blog' or page.url == '/htb' or page.url == '/about' %}
+    <link rel="alternate" type="text/markdown" href="{{ site.url }}/{{ mirror_slug }}.txt" />
+    {% endif %}
 
     <!-- Created with Jekyll Now - http://github.com/barryclark/jekyll-now -->
     <!-- Start SEO -->
-    {% if page.name == "index.html" %}<meta property="og:image" content="https://blog.kuhi.yo/yaku.jpg" />{% endif %}
     {% seo title=false %}
     {% if site.noindex %}<meta name="robots" content="noindex">{% endif %}
     <!-- End SEO -->
@@ -27,14 +30,17 @@
           <a href="{{ site.baseurl }}/" class="site-avatar"><img src="{{ site.avatar }}" alt="yakuhito's logo" /></a>
 
           <div class="site-info">
+            {% if page.url == "/" %}
             <h1 class="site-name" id="site-name"><a href="{{ site.baseurl }}/">{{ site.name }}</a></h1>
+            {% else %}
+            <p class="site-name" id="site-name"><a href="{{ site.baseurl }}/">{{ site.name }}</a></p>
+            {% endif %}
             <p class="site-description">{{ site.tagline }}</p>
           </div>
 
           <nav>
             <a href="{{ site.baseurl }}/">Home</a>
             <a href="{{ site.baseurl }}/blog">Blog</a>
-            <a href="{{ site.baseurl }}/htb">HTB</a>
             <a href="{{ site.baseurl }}/about">About</a>
           </nav>
         </header>
@@ -52,12 +58,10 @@
       <div class="mastfooter">
         <footer class="footer">
           {% include svg-icons.html %} <br>
-          <a id="theme-toggle" onclick="modeSwitcher()" style='text-decoration: none'></a>
+          <a id="theme-toggle" onclick="modeSwitcher()"></a>
           {% include theme.html %}
         </footer>
       </div>
     </div>
-
-    {% include analytics.html %}
   </body>
 </html>

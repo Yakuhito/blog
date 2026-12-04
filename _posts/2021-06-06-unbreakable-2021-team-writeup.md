@@ -1,12 +1,14 @@
 ---
-title: 'UNbreakable Romania 2021 &#8211; Team Phase Writeup'
+title: "UNbreakable Romania 2021 - Team Phase Write-Up"
 author: yakuhito
 layout: post
-permalink: unbreakable-2021-team-writeup
+permalink: /unbreakable-2021-team-writeup
 image: /images/unbreakable-logo.png
 category: blog
+description: "Write-up for 15 challenges from UNbreakable Romania 2021 (Team Phase): Dangerous events, Wrong file, hisix, see, secret-santa, mate-arena, bio-arena, cat-button, this-is-wendys, escalation, function-check, baby-pwn, mastermind, protossl, and crypto-twist."
+section: cybersecurity
+series: unbreakable
 ---
-
 ## Challenges
   * [Dangerous events](#dangerous-events)
   * [Wrong file](#wrong-file)
@@ -326,7 +328,7 @@ Flag format: CTF{sha256}
 The given clearly contains the flag as a watermark, but it can't be read. To see it better, we could search the original image online and see the differences between the original and the given picture. [TinEye](https://tineye.com/) finds [this image](https://www.booking.com/hotel/it/residence-giglio-comer-see.ro.html) (note that this image has the same width and height as the given one). We can compare the two images using [this site](https://online-image-comparison.com/result):
 
 <div>
-<center><img src="/images/unbreakable-2021-team-writeup/see-flag.png"></center>
+<center><img loading="lazy" src="/images/unbreakable-2021-team-writeup/see-flag.png" alt="The given clearly contains the flag as a watermark, but it can&#x27;t be read."></center>
 </div>
 
 **Flag:** Find it in the image above :P

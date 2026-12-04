@@ -1,14 +1,17 @@
 ---
-title: Building a Voting System with Python
+title: "Building a Voting System with Python"
 author: yakuhito
 layout: post
-permalink: building-a-voting-system-with-python
+permalink: /building-a-voting-system-with-python
 image: /images/building-a-voting-system-with-python/building-a-voting-system-with-python.jpg
 category: blog
+description: "A post on implementing an E-voting system that uses RSA blind signatures to keep voter choices private."
+section: cybersecurity
+series: rsa
 ---
 What if you could vote the next president of your country using an app on your phone?
 
-In this article I’m going to build an online voting system. It is mostly based on [this paper](https://core.ac.uk/download/pdf/11779635.pdf), but it’ll be slightly modified. Also, in order to fully understand this article, you need to know the basics of RSA. For this, I recommend [my last article](https://blog.kuhi.to/rsa_encryption_signatures_and_blind_signatures).
+In this article I’m going to build an online voting system. It is mostly based on [this paper](https://core.ac.uk/download/pdf/11779635.pdf), but it’ll be slightly modified. Also, in order to fully understand this article, you need to know the basics of RSA. For this, I recommend [my last article](https://blog.kuhi.to/rsa-encryption-signatures-and-blind-signatures).
 
 ## 0. Design
 
@@ -446,29 +449,29 @@ if __name__ == "__main__":
 Now that we have a working system, let’s test it. First, we need to start the validator and counter servers. By default, they will listen on localhost on ports 1111 and 2222.
 
 <div>
-<center><img src="/images/building-a-voting-system-with-python/image.png"></center>
+<center><img loading="lazy" src="/images/building-a-voting-system-with-python/image.png" alt="Now that we have a working system, let’s test it."></center>
 </div>
 
 <div>
-<center><img src="/images/building-a-voting-system-with-python/image-1.png"></center>
+<center><img loading="lazy" src="/images/building-a-voting-system-with-python/image-1.png" alt="Now that we have a working system, let’s test it."></center>
 </div>
 
 Now, let’s go to vote! Remember, only usernames that start with yakuhito and end with a number from 0 to 99 are allowed to vote. Let’s first try an invalid name:
 
 <div>
-<center><img src="/images/building-a-voting-system-with-python/image-2.png"></center>
+<center><img loading="lazy" src="/images/building-a-voting-system-with-python/image-2.png" alt="Now, let’s go to vote!"></center>
 </div>
 
 The validator server rejected our vote because our username wasn’t whitelisted. Let’s now try voting with a valid username:
 
 <div>
-<center><img src="/images/building-a-voting-system-with-python/image-4.png"></center>
+<center><img loading="lazy" src="/images/building-a-voting-system-with-python/image-4.png" alt="The validator server rejected our vote because our username wasn’t whitelisted. Let’s now try voting with a valid username:"></center>
 </div>
 
 Our vote was recorded. Let’s try to use the same username again:
 
 <div>
-<center><img src="/images/building-a-voting-system-with-python/image-5.png"></center>
+<center><img loading="lazy" src="/images/building-a-voting-system-with-python/image-5.png" alt="Our vote was recorded. Let’s try to use the same username again:"></center>
 </div>
 
 The validator server rejects our vote again. This is because no voter is allowed to change his vote or vote twice.

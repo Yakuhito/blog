@@ -2,25 +2,34 @@
 
 <script>
 
-let htheme = sessionStorage.getItem('theme');
+let htheme = localStorage.getItem('theme');
+
+function setToggleLabel(label) {
+	var toggle = document.getElementById("theme-toggle");
+	if (toggle) {
+		toggle.innerHTML = label;
+	}
+}
 
 function switchToLight() {
 	document.getElementById("site-name").innerHTML = "<a href='{{ site.baseurl }}/'>yakuhito's blog</a>";
 	document.documentElement.setAttribute('data-theme', 'light');
-	sessionStorage.setItem('theme', 'light');
-	document.getElementById("theme-toggle").innerHTML = "Theme: Hooloovoo";
+	localStorage.setItem('theme', 'light');
+	setToggleLabel("Theme: Hooloovoo");
 }
 
 function switchToDark() {
 	document.getElementById("site-name").innerHTML = "<a href='{{ site.baseurl }}/'>y@kuhi.to$ ./blog</a>";
 	document.documentElement.setAttribute('data-theme', 'dark');
-	sessionStorage.setItem('theme', 'dark');
-	document.getElementById("theme-toggle").innerHTML = "Theme: 31337";
+	localStorage.setItem('theme', 'dark');
+	setToggleLabel("Theme: 31337");
 }
 
 if (htheme === "dark") {
-	switchToDark();	
+	switchToDark();
 } else if (htheme === "light") {
 	switchToLight();
+} else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+	document.documentElement.setAttribute('data-theme', 'dark');
 }
 </script>

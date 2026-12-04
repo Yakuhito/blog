@@ -1,17 +1,18 @@
 ---
-title: RELEASE THE KRAKEN! - The FireAcademy.io Kraken Update
+title: "RELEASE THE KRAKEN! - The FireAcademy.io Kraken Update"
 author: yakuhito
 layout: post
 permalink: /release-the-kraken
-image: https://media.giphy.com/media/CDZwopbecAbIc/giphy.gif
+image: /images/release-the-kraken.gif
 category: blog
+description: "A complete rewrite of FireAcademy's backend logic to support Chia dApps at lower latencies and much better cost."
+section: protocols
 ---
-
 > The reports of my death are greatly exaggerated.
 >
 > -- <cite>(not) Mark Twain</cite>
 
-# What?
+## What?
 
 Most people probably thought I left the Chia ecosystem after [FireAcademy.io](https://fireacademy.io) announced it would shut down servers to save costs without mentioning any future plans. For about a week, I thought the best path forward was just to switch my attention to something else. 
 
@@ -21,7 +22,7 @@ However, as time passed, I realized I could not abandon the Chia community. The 
 
 Ok, enough old-man rambling speech; let's get back to the main topic of the post: the Kraken update. I've had some ideas about optimizing FireAcademy for a while. As you can probably infer from my GitHub activity, I had a one-week holiday last week (this week for the other Europeans reading this), which I almost entirely spent implementing these ideas. As you'll see, I completely rewrote FireAcademy's business logic and significantly changed Leaflet, its core component. I am 100% confident that the results are worth it - they are unexpectedly awesome. Let's dig right in!
 
-# The New Design
+## The New Design
 
 When building Leaflet, I misinterpreted the idea that 'RPCs are not safe to expose to the Internet.' This lead me to predict that dApps will use the wallet protocol. However, as soon as I discovered that anyone could safely use most RPCs, I added RPC support to Leaflet. The first major update is Leaflet's drop of wallet protocol support - it cuts down complexity and increases speed. Plus, no one will use the wallet protocol for their dApps if they can use RPCs.
 
@@ -35,7 +36,7 @@ But it's not - both catchpole and Leaflet scale based on demand. They can handle
 
 Catchpole is at the core of the new design. It has around 1500 lines of Go code, but it handles all the business logic of FireAcademy: Stripe integration, dashboard API, and API key checks. It's a way of separating credit-stuff (e.g., 'Is this API key valid?' and "I need to add x credits to this user's weekly usage") from the services offered (Leaflet access). And it's really fast and lightweight.
 
-# Results
+## Results
 
  * Price: The optimization of Leaflet allowed me to decrease costs 20x. A single RPC request costs 420 credits, down from 8400 'traffic' (which also means credits but is more confusing).
  * Speed: The previous configuration had requests that even took 2 seconds to complete. A typical request in the current one should take under 300ms, with most taking less than 150ms. That's what I call a significant improvement!
@@ -44,7 +45,7 @@ Catchpole is at the core of the new design. It has around 1500 lines of Go code,
  * Flexibility: New services (APIs) can be added extremely easily to FireAcademy's offering - only a few lines of code need to be changed in catchpole, and the API won't have to worry about credit-stuff.
  * User experience: From renaming 'traffic' to 'credits', creating [docs.fireacademy.io](https://docs.fireacademy.io/), and including free credits in the weekly credits limit to making minor UI tweaks, the new release incorporates all the feedback that I've gathered from users.
 
-# Looking Forward
+## Looking Forward
 
 Well, of course I'm looking forward to the future! Moreover, I'm now more aware than ever of the difficulties that developers face in the Chia ecosystem, from monetary ones to just needing a 'you did a great job there' message. With this in mind, I created the [FireAcademy.io Grants Program](https://docs.fireacademy.io/grants) - follow the link to find out more.
 

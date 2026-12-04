@@ -1,12 +1,14 @@
 ---
-title: Farewell, CTP - One of the Last OSCE Reviews
+title: "Farewell, CTP - One of the Last OSCE Reviews"
 author: yakuhito
 layout: post
 permalink: /offsec-ctp-osce-review
 image: /images/offsec-osce.png
 category: blog
+description: "I've recently earned my OSCE. This course might be old, but the course itself and the exam meet the expectations you would have from an OffSec course: they are challenging, hard, but ultimately enjoyable. I enjoyed the experience so much that I even decided to write a post about it."
+section: cybersecurity
+series: offsec
 ---
-
 ## Why?
 I recently earned my OSCE. This course might be old, but I still learned a lot of stuff I wouldn't have learned otherwise. I enjoyed the experience so much that I even decided to write a post about it.
 

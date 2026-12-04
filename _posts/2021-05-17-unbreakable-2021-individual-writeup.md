@@ -1,12 +1,14 @@
 ---
-title: 'UNbreakable Romania 2021 &#8211; Individual Phase Writeup'
+title: "UNbreakable Romania 2021 - Individual Phase Write-Up"
 author: yakuhito
 layout: post
-permalink: unbreakable-2021-individual-writeup
+permalink: /unbreakable-2021-individual-writeup
 image: /images/unbreakable-logo.png
 category: blog
+description: "Write-up for 17 challenges from UNbreakable Romania 2021 (Individual Phase): crazy-number, login-view, defuse_the_bomb, universal_studio_boss_exfiltration, volatile_secret, peanutcrypt, substitute, pingster, secure-terminal, rsa-quiz, bork-sauls, the-restaurant, the-matrix, overflowie, secure-encryption, crossed-pil, and lmay."
+section: cybersecurity
+series: unbreakable
 ---
-
 ## Challenges
   * [crazy-number](#crazy-number)
   * [login-view](#login-view)
@@ -54,7 +56,7 @@ yakuhito@furry-catstation:~/ctf/unr21-ind$
 I found no way of controlling the message that will be encrypted, so the only way of solving this challenge is through reverse engineering. We are going to use IDA Pro to read the binary's assembly code. The program wasn't stripped, so we can see the names of the functions as the challenge author put them:
 
 <div>
-<center><img src="/images/unbreakable-2021-individual-writeup/crazy-number-1.png"></center>
+<center><img loading="lazy" src="/images/unbreakable-2021-individual-writeup/crazy-number-1.png" alt="I found no way of controlling the message that will be encrypted, so the only way of solving this challenge is through reverse engineering."></center>
 </div>
 
 The main function is not very interesting - it pushes 'This_is_message_from_space!' on the stack, uses strlen on it, allocates some space for the encrypted string, calls encrypt_function and then prints the message we saw above. The 'encrypt_function', on the other hand, is what we are interested in. Here's the decompiled assembly code of the function:
@@ -121,7 +123,7 @@ The Graph view is, al always, very helpful to understand what encrypt_function d
 
 
 <div>
-<center><img src="/images/unbreakable-2021-individual-writeup/crazy-number-2.png"></center>
+<center><img loading="lazy" src="/images/unbreakable-2021-individual-writeup/crazy-number-2.png" alt="The Graph view is, al always, very helpful to understand what encrypt_function does:"></center>
 </div>
 
 The first few lines set up the stack. The execution is then redirected to the beginning of the loop main:
@@ -282,13 +284,13 @@ yakuhito@furry-catstation:~/ctf/unr21-ind$
 Let's open the binary in IDA Pro. Unfortunately, not all functions have a clear name, meaning that the binary might have been stripped of symbols. However, IDA automatically identifies the main function, which looks like this:
 
 <div>
-<center><img src="/images/unbreakable-2021-individual-writeup/defuse-the-bomb-1.png"></center>
+<center><img loading="lazy" src="/images/unbreakable-2021-individual-writeup/defuse-the-bomb-1.png" alt="Let&#x27;s open the binary in IDA Pro."></center>
 </div>
 
 The function prints a string, reads the user's input, calls `strlen` and two other functions (`sub_1375` and `sub_1195`) to alter it and then compares the result with a hardcoded value, `9094929R948S0N940`. Let's start by analyzing `sub_1375`:
 
 <div>
-<center><img src="/images/unbreakable-2021-individual-writeup/defuse-the-bomb-1.png"></center>
+<center><img loading="lazy" src="/images/unbreakable-2021-individual-writeup/defuse-the-bomb-1.png" alt="The function prints a string, reads the user&#x27;s input, calls `strlen` and two other functions (`sub_1375` and `sub_1195`) to alter it and..."></center>
 </div>
 
 You should recognize the loop from the reversing challenge explained above. It takes each character of the input string and processes it using the following code:
@@ -634,7 +636,7 @@ yakuhito@furry-catstation:~/ctf/unr21-ind$
 We can get the flag by importing the .kdbx file into keepass and providing the newly-found password:
 
 <div>
-<center><img src="/images/unbreakable-2021-individual-writeup/volatile-secret-1.png"></center>
+<center><img loading="lazy" src="/images/unbreakable-2021-individual-writeup/volatile-secret-1.png" alt="We can get the flag by importing the .kdbx file into keepass and providing the newly-found password:"></center>
 </div>
 
 **Flag:** ctf{6034a8f96c257e8cfda0c92447033faeeb28b21bb0510b6fd3a1a31343d0f646}
@@ -655,7 +657,7 @@ This time we are provided with 2 files: `flag.enc` and `capture.pcapng`. Since t
 After opening the file in WireShark and analyzing it, we find an interesting HTTP request:
 
 <div>
-<center><img src="/images/unbreakable-2021-individual-writeup/peanutcrypt-1.png"></center>
+<center><img loading="lazy" src="/images/unbreakable-2021-individual-writeup/peanutcrypt-1.png" alt="After opening the file in WireShark and analyzing it, we find an interesting HTTP request:"></center>
 </div>
 
 The data returned by the server suggests that the file content is not entirely readable. After saving it ('Show and save data as: Raw'; save to 'peanutcrypt_raw'), we can run 'strings' to get a better idea of what the data is:
@@ -813,7 +815,7 @@ if __name__ == '__main__':
 The ransomware encrypts files using AES. We can also see that the key and iv and sent to the attacker's server via TCP on port 31337. The data being communicated is XORed with 'super_secret_encoding_key', so we can recover it if we find the packets in WireShark:
 
 <div>
-<center><img src="/images/unbreakable-2021-individual-writeup/peanutcrypt-2.png"></center>
+<center><img loading="lazy" src="/images/unbreakable-2021-individual-writeup/peanutcrypt-2.png" alt="The ransomware encrypts files using AES."></center>
 </div>
 
 Only one TCP connection was made to a host's port 31337, so we can safely assume that it contains the encrypted key and iv. The following python script can recover the flag:
@@ -1065,7 +1067,7 @@ I used [HashPump](https://github.com/bwall/HashPump)'s python library, haspumpy,
 We were trying to develop an AI-powered teacher, but it started giving quizes to anyone who tries to connect to our server. It seems to classify humans as 'not sentient' and refuses to give us our flag. We really need that flag - can you please help us?
 {% endhighlight %}
 
-There's no point in explaining RSA encryption once again - I already did that [here](https://blog.kuhi.to/rsa_encryption_signatures_and_blind_signatures), as did plenty of other bloggers and CTF players.
+There's no point in explaining RSA encryption once again - I already did that [here](https://blog.kuhi.to/rsa-encryption-signatures-and-blind-signatures), as did plenty of other bloggers and CTF players.
 
 {% highlight python %}
 from Crypto.Util.number import inverse
@@ -1257,7 +1259,7 @@ yakuhito@furry-catstation:~/ctf/unr21-ind$
 Of course, merely running the application won't reveal teh vulnerability (although experienced CTF players might have already spotted it). Since the binary is not stripped, we can open it in IDA Pro. Thankfully, the main function is not very long:
 
 <div>
-<center><img src="/images/unbreakable-2021-individual-writeup/bork-sauls-1.png"></center>
+<center><img loading="lazy" src="/images/unbreakable-2021-individual-writeup/bork-sauls-1.png" alt="Of course, merely running the application won&#x27;t reveal teh vulnerability (although experienced CTF players might have already spotted it)."></center>
 </div>
 
 {% highlight c %}
@@ -1342,7 +1344,7 @@ Flag format CTF{sha256}
 This challenge is much easier to solve using Burp suite. The first level has am 'Order now!' button, so it would be logical to just select a 'Floppy Flag'. The resulting page contains the first part of the flag along with a link to the next level:
 
 <div>
-<center><img src="/images/unbreakable-2021-individual-writeup/the-restaurant-1.png"></center>
+<center><img loading="lazy" src="/images/unbreakable-2021-individual-writeup/the-restaurant-1.png" alt="This challenge is much easier to solve using Burp suite."></center>
 </div>
 
 The checkbox near 'flag' is disabled - we need to find a way to order a flag. We can start by inspecting the page source:
@@ -1412,7 +1414,7 @@ flag=on&order=
 After receiving and saving the 2nd part of the flag, we can click on the link that is going to take us to the next level:
 
 <div>
-<center><img src="/images/unbreakable-2021-individual-writeup/the-restaurant-2.png"></center>
+<center><img loading="lazy" src="/images/unbreakable-2021-individual-writeup/the-restaurant-2.png" alt="After receiving and saving the 2nd part of the flag, we can click on the link that is going to take us to the next level:"></center>
 </div>
 
 The page looks different, but the idea remains the same. We order any dish (I recommend Pensive Profiterol in this case - it sounds tastier than the others) and modify the request in Burp:
@@ -1437,13 +1439,13 @@ flag=on&order=
 Here's the next level:
 
 <div>
-<center><img src="/images/unbreakable-2021-individual-writeup/the-restaurant-3.png"></center>
+<center><img loading="lazy" src="/images/unbreakable-2021-individual-writeup/the-restaurant-3.png" alt="Here&#x27;s the next level:"></center>
 </div>
 
 However, we cannot directly order any dish - we first need to get a ticket and then get our order using the ticket:
 
 <div>
-<center><img src="/images/unbreakable-2021-individual-writeup/the-restaurant-4.png"></center>
+<center><img loading="lazy" src="/images/unbreakable-2021-individual-writeup/the-restaurant-4.png" alt="However, we cannot directly order any dish - we first need to get a ticket and then get our order using the ticket:"></center>
 </div>
 
 To win this level, we just need to order something, get a valid ticket and modify the ticket to say 'flag' instead of the dish we ordered:
@@ -1468,11 +1470,11 @@ order=ticket%3Aflag
 The last level is a little bit harder than the previous ones:
 
 <div>
-<center><img src="/images/unbreakable-2021-individual-writeup/the-restaurant-5.png"></center>
+<center><img loading="lazy" src="/images/unbreakable-2021-individual-writeup/the-restaurant-5.png" alt="The last level is a little bit harder than the previous ones:"></center>
 </div>
 
 <div>
-<center><img src="/images/unbreakable-2021-individual-writeup/the-restaurant-6.png"></center>
+<center><img loading="lazy" src="/images/unbreakable-2021-individual-writeup/the-restaurant-6.png" alt="The last level is a little bit harder than the previous ones:"></center>
 </div>
 
 The solution requires a little bit of creativity. Since all tickets are signed, we won't be able to simply modify the items we ordered and get the flag. Also, a flag can't be ordered by modifying an id from the first page. However, we can observe how the tickets are made: the ':' character acts as a delimiter, the first word is always 'ticket', followed by the name we entered, the ordered dishes, and a signature. 
@@ -1788,7 +1790,7 @@ Format flag: ctf{sha256}
 The provided zip file contains a PNG image that seems to contain random colors. However, analyzing the image with stegsolve reveals that a red plane looks like a readable QR code:
 
 <div>
-<center><img src="/images/unbreakable-2021-individual-writeup/crossed-pil-1.png"></center>
+<center><img loading="lazy" src="/images/unbreakable-2021-individual-writeup/crossed-pil-1.png" alt="The provided zip file contains a PNG image that seems to contain random colors."></center>
 </div>
 
 The same goes for green plane 0 and blue plane 0. We can rebuild the original QR code with the following script:
@@ -1847,7 +1849,7 @@ img.save('qr.png')
 The output image is saved in 'qr.png', which looks like this:
 
 <div>
-<center><img src="/images/unbreakable-2021-individual-writeup/crossed-pil-2.png"></center>
+<center><img loading="lazy" src="/images/unbreakable-2021-individual-writeup/crossed-pil-2.png" alt="The output image is saved in &#x27;qr.png&#x27;, which looks like this:"></center>
 </div>
 
 Reading the code with any tool gives us the flag.

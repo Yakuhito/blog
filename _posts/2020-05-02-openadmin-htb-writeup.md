@@ -1,12 +1,13 @@
 ---
-title: OpenAdmin &#8211; HackTheBox WriteUp
+title: "OpenAdmin - HackTheBox Write-Up"
 author: yakuhito
 layout: post
-permalink: openadmin-htb-writeup
+permalink: /openadmin-htb-writeup
 image: /images/openadmin-htb-writeup/openadmin-htb-writeup.jpeg
 category: htb
+description: "OpenAdmin from HackTheBox just retired today. I learned that nano can be abused for privesc (just like vim). Its IP address is 10.10.10.171 and I added it to /etc/hosts as openadmin.htb."
+section: htb
 ---
-
 ## Summary
 
 OpenAdmin just retired today. I had lots of fun solving it and I learned that nano can be abused for privesc (just like vim). Its IP address is '10.10.10.171' and I added it to '/etc/hosts' as 'openadmin.htb'. Without further ado, let's jump right in!
@@ -35,7 +36,7 @@ root@fury-battlestation:~/htb/blog/openadmin#
 
 Port 80 hosted the default Apache page:
 
-<center><img src="/images/openadmin-htb-writeup/0.png"></center>
+<center><img loading="lazy" src="/images/openadmin-htb-writeup/0.png" alt="Port 80 hosted the default Apache page:"></center>
 
 As there were no more ports open (except 22 - which I couldn't see a way to exploit), I ran dirb on the site:
 
@@ -72,12 +73,12 @@ root@fury-battlestation:~/htb/blog/openadmin#
 
 Dirb found multiple folders, but the most intresting ones are /artwork/ and /music/:
 
-<center><img src="/images/openadmin-htb-writeup/1.png"></center>
-<center><img src="/images/openadmin-htb-writeup/2.png"></center>
+<center><img loading="lazy" src="/images/openadmin-htb-writeup/1.png" alt="Dirb found multiple folders, but the most intresting ones are /artwork/ and /music/:"></center>
+<center><img loading="lazy" src="/images/openadmin-htb-writeup/2.png" alt="Dirb found multiple folders, but the most intresting ones are /artwork/ and /music/:"></center>
 
 By clicking 'login' on the /music/ page, I got redirected to /ona:
 
-<center><img src="/images/openadmin-htb-writeup/3.png"></center>
+<center><img loading="lazy" src="/images/openadmin-htb-writeup/3.png" alt="By clicking &#x27;login&#x27; on the /music/ page, I got redirected to /ona:"></center>
 
 As even the app complained the version is outdated, I started searching for exploits online and found [this one](https://www.exploit-db.com/exploits/47691). I downloaded it, converted it to a unix file (it contained \r characters) and then ran it against the /ova/ directory:
 

@@ -1,12 +1,14 @@
 ---
-title: Stepping Down from warp.green
+title: "Stepping Down from warp.green"
 author: yakuhito
 layout: post
 permalink: /stepping-down-from-warpdotgreen
-image: images/warpdotgreen.png
+image: /images/warpdotgreen.png
 category: blog
+description: "A detailed story of the warp.green project, paired with the announcement that I am stepping down after nearly 3 years of building it and acting as its lead validator. I am incredibly proud of what we achieved, and deeply thankful to everyone who had a role in helping the project."
+section: protocols
+series: warpgreen
 ---
-
 **TL;DR**: I am stepping down after nearly 3 years of building warp.green and acting as its lead validator. The protocol will continue thanks to an amazing team of validators and the generous support of Chia Network, Inc., who will take over administrative duties. I am incredibly proud of what we achieved, and deeply thankful to everyone who had a role in helping the project.
 
 

@@ -1,13 +1,13 @@
 ---
-title: Networked &#8211; HackTheBox WriteUp
+title: "Networked - HackTheBox Write-Up"
 author: yakuhito
 layout: post
-permalink: networked-htb-writeup
+permalink: /networked-htb-writeup
 image: /images/networked-htb-writeup/networked-htb-writeup.png
 category: htb
+description: "Networked from HackTheBox just retired today. It gave me the chance to practice my command injection skills. Its IP address is 10.10.10.146 and I added it to /etc/hosts as networked.htb to make accessing the machine easier."
+section: htb
 ---
- 
-
 ## Summary
 
 Networked just retired today. It was a pretty easy machine and I had the chance to practice my command injection skills. Its IP address is `10.10.10.146` and I added it to `/etc/hosts` as `networked.htb` to make accessing the machine easier. Without further ado, let’s jump right in!
@@ -38,13 +38,13 @@ root@fury-battlestation:~/htb/blog/networked#
 The index.html of the site was pretty basic:
 
 <div>
-<center><img src="/images/networked-htb-writeup/image-10.png"></center>
+<center><img loading="lazy" src="/images/networked-htb-writeup/image-10.png" alt="The index.html of the site was pretty basic:"></center>
 </div>
 
 There was also a hidden comment on the page:
 
 <div>
-<center><img src="/images/networked-htb-writeup/image-11.png"></center>
+<center><img loading="lazy" src="/images/networked-htb-writeup/image-11.png" alt="There was also a hidden comment on the page:"></center>
 </div>
 
 I ran `dirb` on the page and found a directory named `backup`:
@@ -89,7 +89,7 @@ root@fury-battlestation:~/htb/blog/networked#
 A file named `backup.tar` could be found in the directory:
 
 <div>
-<center><img src="/images/networked-htb-writeup/image-12.png"></center>
+<center><img loading="lazy" src="/images/networked-htb-writeup/image-12.png" alt="A file named `backup.tar` could be found in the directory:"></center>
 </div>
 
 I downloaded it and started looking through the source code:
@@ -130,21 +130,21 @@ root@fury-battlestation:~/htb/blog/networked# cp yakuhito.jpg yakuhito.php.jpg
 I then uploaded the file by going to `/upload.php`:
 
 <div>
-<center><img src="/images/networked-htb-writeup/image-13.png"></center>
+<center><img loading="lazy" src="/images/networked-htb-writeup/image-13.png" alt="I then uploaded the file by going to `/upload.php`:"></center>
 </div>
 
 After that, I browsed to `/photos.php`, right-licked the image I just uploaded and click on ‘View Image’ so my browser would take me to the site’s uploads directory.
 
 <div>
-<center><img src="/images/networked-htb-writeup/image-14.png"></center>
+<center><img loading="lazy" src="/images/networked-htb-writeup/image-14.png" alt="After that, I browsed to `/photos.php`, right-licked the image I just uploaded and click on ‘View Image’ so my browser would take me to t..."></center>
 </div>
 
 <div>
-<center><img src="/images/networked-htb-writeup/image-15.png"></center>
+<center><img loading="lazy" src="/images/networked-htb-writeup/image-15.png" alt="After that, I browsed to `/photos.php`, right-licked the image I just uploaded and click on ‘View Image’ so my browser would take me to t..."></center>
 </div>
 
 The server didn’t interpret the file as an image. In other words, the server found `.php` in the filename and interpreted it as a PHP script. I tried to supply a simple command via the `cmd` parameter and see if I had command execution:
-<center><img src="/images/networked-htb-writeup/image-16.png"></center>
+<center><img loading="lazy" src="/images/networked-htb-writeup/image-16.png" alt="The server didn’t interpret the file as an image."></center>
 
 The `id` command was successfully executed. Moreover, I could see the output at the end of the page. With that in mind, I used `nc` to spawn a reverse shell on port 443:
 

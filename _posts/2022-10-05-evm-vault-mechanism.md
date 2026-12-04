@@ -1,12 +1,13 @@
 ---
-title: DownUnderCTF 2022 - EVM Vault Mechanism
+title: "DownUnderCTF 2022 - EVM Vault Mechanism"
 author: yakuhito
 layout: post
 permalink: /downunderctf-2022-evm-vault-mechanism
 image: /images/evm-vault-mechanism.png
 category: blog
+description: "A write-up of the DownUnderCTF 2022 EVM Vault Mechanism challenge, which required reverse engineering Solidity assembly code to unlock a vault contract: \"Unlock the vault and the treasures are yours.\""
+section: cybersecurity
 ---
-
 long time no see - still no see since you're **reading** this article
 
 ## The Introor
@@ -232,7 +233,7 @@ It seems like we are getting somewhere! Indeed, each function executes some code
  * `EEEE` - `label25` - `0x63`
  * `FFFF` - `label28` - `0xC4`
 
-# The Thinkoor
+## The Thinkoor
 
 A normal person would start reversing all functions at this point, but I'm really grateful that I did the following thing:
 

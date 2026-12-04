@@ -1,12 +1,15 @@
 ---
-title: TibetSwap V2 - Post-Mortem
+title: "TibetSwap V2 - Post-Mortem"
 author: yakuhito
 layout: post
 permalink: /tibetswap-v2-post-mortem
-image: images/tibetswap.jpg
+image: /images/tibetswap.jpg
 category: blog
+description: "Post-mortem of a security incident affecting TibetSwap v2. On August 24, 2026, we confirmed a critical bug in the TibetSwap v2 puzzles. Nearly all protocol funds were recovered the same night. A small remainder was taken by a third party and returned two days later. This post covers the bug, the rescue operation, what our security process did and did not catch, and what happens next."
+section: protocols
+series: tibetswap
+last_modified_at: 2026-11-22
 ---
-
 On August 24, 2026, we confirmed a critical bug in the TibetSwap v2 puzzles. The bug was ethically disclosed by [Aurélien Mora (Eal)](https://x.com/Ealrann). Nearly all protocol funds were recovered the same night. A small remainder was taken by a third party and returned two days later. This post covers the bug, the rescue operation, what our security process did and did not catch, and what happens next.
 
 ## The Bug

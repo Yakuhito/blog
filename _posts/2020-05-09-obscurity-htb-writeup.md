@@ -1,12 +1,13 @@
 ---
-title: Obscurity &#8211; HackTheBox WriteUp
+title: "Obscurity - HackTheBox Write-Up"
 author: yakuhito
 layout: post
-permalink: obscurity-htb-writeup
+permalink: /obscurity-htb-writeup
 image: /images/obscurity-htb-writeup/obscurity-htb-writeup.png
 category: htb
+description: "Obscurity from HackTheBox just retired today. I especially enjoyed pwning so many custom applications. Its IP address is 10.10.10.168 and I added it to /etc/hosts as obscurity.htb."
+section: htb
 ---
-
 ## Summary
 
 Obscurity just retired today. I had lots of fun solving it, especially because I got to pwn so many custom applications. Its IP address is '10.10.10.168' and I added it to '/etc/hosts' as 'obscurity.htb'. Without further ado, let's jump right in!
@@ -43,11 +44,11 @@ root@fury-battlestation:~/htb/blog/obscurity#
 
 Port 80 was closed, but port 8080 was opened and hosted something that identified itself as BadHTTPServer. I opened it in a browser and got the following page:
 
-<center><img src="/images/obscurity-htb-writeup/0.png"></center>
+<center><img loading="lazy" src="/images/obscurity-htb-writeup/0.png" alt="Port 80 was closed, but port 8080 was opened and hosted something that identified itself as BadHTTPServer."></center>
 
 The motto ("Security Through Obscurity") only made me more curious. I began reading the content of the page and stumbled upon the following entry:
 
-<center><img src="/images/obscurity-htb-writeup/1.png"></center>
+<center><img loading="lazy" src="/images/obscurity-htb-writeup/1.png" alt="The motto (&quot;Security Through Obscurity&quot;) only made me more curious."></center>
 
 {% highlight bash %}
 Message to server devs: the current source code for the web server is in 'SuperSecureServer.py' in the secret development directory
@@ -331,7 +332,7 @@ def encrypt(text, key):
 
 {% endhighlight %}
 
-# Exploiting SuperSecureCrypt.py
+## Exploiting SuperSecureCrypt.py
 
 You don't need to be a cryptography expert in order to see that the key could be calclated given we have a sample input and output. Luckily for us, the contents of check.txt give us that two files:
 

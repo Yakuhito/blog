@@ -1,13 +1,13 @@
 ---
-title: Mango &#8211; HackTheBox WriteUp
+title: "Mango - HackTheBox Write-Up"
 author: yakuhito
 layout: post
-permalink: mango-htb-writeup
+permalink: /mango-htb-writeup
 image: /images/mango-htb-writeup/mango-htb-writeup.jpeg
 category: htb
+description: "Mango from HackTheBox just retired today. I finally learned about NoSQL injections. Its IP address is 10.10.10.162 and I added it to /etc/hosts as mango.htb."
+section: htb
 ---
- 
-
 ## Summary
 
 Mango just retired today. I had lots of fun solving it and I finally learned about NoSQL injections. Its IP address is ‘10.10.10.162’ and I added it to ‘/etc/hosts’ as ‘mango.htb’. Without further ado, let’s jump right in!
@@ -49,12 +49,12 @@ root@fury-battlestation:~/htb/blog/mango#
 {% endhighlight %}
 
 When I tried accessing port 80, I got a 403 error:
-<center><img src="/images/mango-htb-writeup/image-37.png"></center>
+<center><img loading="lazy" src="/images/mango-htb-writeup/image-37.png" alt="When I tried accessing port 80, I got a 403 error:"></center>
 
 However, port 443 returned a funny clone of Google called ‘Mango’:
 
 <div>
-<center><img src="/images/mango-htb-writeup/image-38-1024x495.png"></center>
+<center><img loading="lazy" src="/images/mango-htb-writeup/image-38-1024x495.png" alt="However, port 443 returned a funny clone of Google called ‘Mango’:"></center>
 </div>
 
 Before testing this app for vulnerabilities, I mad sure the HTTPS certificate couldn’t be used to find other domains:
@@ -85,13 +85,13 @@ root@fury-battlestation:~/htb/blog/mango#
 The script discovered a sub-domain, so I tied accessing it. However, the page was identical to the one I got before:
 
 <div>
-<center><img src="/images/mango-htb-writeup/image-39-1024x403.png"></center>
+<center><img loading="lazy" src="/images/mango-htb-writeup/image-39-1024x403.png" alt="The script discovered a sub-domain, so I tied accessing it. However, the page was identical to the one I got before:"></center>
 </div>
 
 After searching round for a bit, I realized I haven’t accessed the new sub-domain via HTTP yet. I did that and discovered a new sub-domain:
 
 <div>
-<center><img src="/images/mango-htb-writeup/image-40-1024x498.png"></center>
+<center><img loading="lazy" src="/images/mango-htb-writeup/image-40-1024x498.png" alt="After searching round for a bit, I realized I haven’t accessed the new sub-domain via HTTP yet. I did that and discovered a new sub-domain:"></center>
 </div>
 
 ## Exploiting MongoDB
@@ -154,7 +154,7 @@ root@fury-battlestation:~/htb/blog/mango#
 I used ‘h3mXK8RhU~f{]f5H’ to log in to the application and I got the following page:
 
 <div>
-<center><img src="/images/mango-htb-writeup/image-41-1024x497.png"></center>
+<center><img loading="lazy" src="/images/mango-htb-writeup/image-41-1024x497.png" alt="I used ‘h3mXK8RhU~f{]f5H’ to log in to the application and I got the following page:"></center>
 </div>
 
 I tried seeing if there is any user named ‘admin’, and there was. His password might come in handy, so I used the same script to get his password (I just changed the username variable from “mango” to “admin”):
@@ -178,7 +178,7 @@ root@fury-battlestation:~/htb/blog/mango#
 However, the admin page looked exactly the same:
 
 <div>
-<center><img src="/images/mango-htb-writeup/image-42-1024x493.png"></center>
+<center><img loading="lazy" src="/images/mango-htb-writeup/image-42-1024x493.png" alt="However, the admin page looked exactly the same:"></center>
 </div>
 
 ## Getting user.txt

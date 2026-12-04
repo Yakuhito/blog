@@ -1,12 +1,13 @@
 ---
-title: Forest &#8211; HackTheBox WriteUp
+title: "Forest - HackTheBox Write-Up"
 author: yakuhito
 layout: post
-permalink: forest-htb-writeup
+permalink: /forest-htb-writeup
 image: /images/forest-htb-writeup/forest-htb-writeup.jpeg
 category: htb
+description: "Forest from HackTheBox just retired today. Being my first AD box, I spent more than 20 hours on the root part, but I learned a lot of new things. Its IP address is 10.10.10.161 and I added it to /etc/hosts as forest.htb."
+section: htb
 ---
-
 ## Summary
 
 Forest just retired today. Being my first AD box, I spent more than 20 hours on the root part, but I learned a lot of new things. Its IP address is  '10.10.10.161' and I added it to '/etc/hosts' as 'forest.htb'. Without further ado, let's jump right in!
@@ -246,7 +247,7 @@ PS C:\Users\svc-alfresco\Documents>
 
 After downloading the resulting zip file and importing it in BloodHound, I chose the 'Find Shortest Path to Domain Admin' option and got the following graph:
 
-<center><img src="/images/forest-htb-writeup/0.png"></center>
+<center><img loading="lazy" src="/images/forest-htb-writeup/0.png" alt="After downloading the resulting zip file and importing it in BloodHound, I chose the &#x27;Find Shortest Path to Domain Admin&#x27; option and got..."></center>
 
 The user I owned, svc-alfresco, was the node with a skull next to it (I added it by right clicking the node > 'Mark User as Owned').
 

@@ -1,13 +1,13 @@
 ---
-title: 48 65 6c 6c 6f 20 77 6f 72 6c 64 21
+title: "48 65 6c 6c 6f 20 77 6f 72 6c 64 21"
 author: yakuhito
 layout: post
-permalink: /hello-world/
+permalink: /hello-world
 image: /images/hello-world/hello-world.jpg
 category: blog
+description: "My first blog post."
+section: cybersecurity
 ---
- 
-
 VGhpcyBpcyBteSBmaXJzdCBwb3N0Lg==
 
 IFRXI5LBNRWHSLBAORUGS4ZAOBXXG5BANBQXGIDCMVSW4IDJNVYG64TUMVSCAZTS

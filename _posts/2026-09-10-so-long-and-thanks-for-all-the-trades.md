@@ -1,12 +1,14 @@
 ---
-title: So Long, and Thanks for All the Trades
+title: "So Long, and Thanks for All the Trades"
 author: yakuhito
 layout: post
 permalink: /so-long-and-thanks-for-all-the-trades
-image: images/tibetswap.jpg
+image: /images/tibetswap.jpg
 category: blog
+description: "A history of TibetSwap v2 through the years, paired with the announcement that the protocol will not re-launch. I’m very proud of how far TibetSwap has come. It has been a true privilege to build and run it."
+section: protocols
+series: tibetswap
 ---
-
 TibetSwap will not be re-launching. It's not a decision I've made lightly. While considering it, thinking about the journey so far brought me immense joy. So I would like to share TibetSwap's history with you first.
 
 ## TibetSwap Through the Years
@@ -35,7 +37,7 @@ On September 18, 2023, we [reached](https://x.com/TibetSwap/status/1703736826178
 
 On September 28, 2023, we launched the [current UI](https://x.com/TibetSwap/status/1707320395400089949?s=20), which I believe (and hope) the community has come to love since then. This came as a result of the incredible work of [@Toucan987](https://x.com/Toucan987), and I find myself appreciating it even today.
 
-A fairly big pause of public communication followed. It wasn't that we stopped working - in fact, quite the opposite. I had been working on the new version of TibetSwap, which I would come to refer to as v2.5. As I later mentioned [in this post](https://blog.fireacademy.io/p/programmable-coins), this version didn't see the light of day because I realized just how much better v3 could be (over the already-existing v2.5, which I would say was a big leap). I talked more about v3 at [Chia Toronto 2025](https://youtu.be/5EyAoQfhXaQ), and how that led to game-changing primitives for dApps (action layer & slots).
+A fairly big pause of public communication followed. It wasn't that we stopped working - in fact, quite the opposite. I had been working on the new version of TibetSwap, which I would come to refer to as v2.5. As I later mentioned [in this post](/programmable-coins), this version didn't see the light of day because I realized just how much better v3 could be (over the already-existing v2.5, which I would say was a big leap). I talked more about v3 at [Chia Toronto 2025](https://youtu.be/5EyAoQfhXaQ), and how that led to game-changing primitives for dApps (action layer & slots).
 
 On December 23, 2024, [Sage support](https://x.com/TibetSwap/status/1870992361389781217?s=20) was released. Even though it was late to the wallet game, we were early believers in the project - and, indeed, Sage is now probably the most widely used wallet in the community.
 

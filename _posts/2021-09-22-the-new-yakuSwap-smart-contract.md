@@ -1,12 +1,14 @@
 ---
-title: The new yakuSwap Ethereum Smart Contract
+title: "The new yakuSwap Ethereum Smart Contract"
 author: yakuhito
 layout: post
 permalink: /the-new-yakuSwap-ethereum-smart-contract
-image: https://github.com/ethereum/ethereum-org/raw/master/public/images/logos/ETHEREUM-_LOGO-AND-TYPEFACE_LAN-small.png
+image: /images/ethereum-logo.png
 category: blog
+description: "A post explaining the many upgrades and optimizations that went into yakuSwap's Solidity smart contract, which would allow trustless Chia-Ethereum swaps."
+section: protocols
+series: yakuSwap
 ---
-
 HTLCs are not that hard to implement, right?
 
 ## Intro

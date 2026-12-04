@@ -1,12 +1,14 @@
 ---
-title: 'UNbreakable Romania #2 &#8211; Writeup'
+title: "UNbreakable Romania #2 - Write-Up"
 author: yakuhito
 layout: post
-permalink: unbreakable-romania-2-writeup
+permalink: /unbreakable-romania-2-writeup
 image: /images/unbreakable-logo.png
 category: blog
+description: "UNbreakable Romania #2 (Dec 2020) write-up covering the solutions for tartarsausage, bof, mrrobot, Sherlock’s Mistery, small-data-leak, HiddenTypo, casual-ctf, frameble, not-clear, war-plan, alfa-cookie, and under-construction."
+section: cybersecurity
+series: unbreakable
 ---
-
 ## Challenges
   * [tartarsausage](#tartarsausage)
   * [bof](#bof)
@@ -32,17 +34,17 @@ Flag format: CTF{sha256}
 Accessing the URL provided on the platform returned a rather basic webpage:
 
 <div>
-<center><img src="/images/unbreakable-2-writeup/tartarsausage-1.png"></center>
+<center><img loading="lazy" src="/images/unbreakable-2-writeup/tartarsausage-1.png" alt="Accessing the URL provided on the platform returned a rather basic webpage:"></center>
 </div>
 
 You might think that solving this challenge involves playing around with the upload functionality, but it doesn't. The source code of the index page revealed a 'secret' page:
 
 <div>
-<center><img src="/images/unbreakable-2-writeup/tartarsausage-2.png"></center>
+<center><img loading="lazy" src="/images/unbreakable-2-writeup/tartarsausage-2.png" alt="You might think that solving this challenge involves playing around with the upload functionality, but it doesn&#x27;t."></center>
 </div>
 
 <div>
-<center><img src="/images/unbreakable-2-writeup/tartarsausage-3.png"></center>
+<center><img loading="lazy" src="/images/unbreakable-2-writeup/tartarsausage-3.png" alt="You might think that solving this challenge involves playing around with the upload functionality, but it doesn&#x27;t."></center>
 </div>
 
 The challenge mentioned tar multiple times and the new page mentioned something about shell commands "that won't succeed", so (after multiple attempts) I guessed that the PHP script that processes the data gives the inputed string as an argument to `tar` by using PHP's [escapeshellcmd](https://www.php.net/manual/en/function.escapeshellcmd.php) function. `escapeshellcmd` is known to be (kind of) vulnerable - it makes sure no other commands get executed, but it allows the input to consist of multiple switches. Also, [tar's GTFOBins page](https://gtfobins.github.io/gtfobins/tar/) suggests the program has some switches that would allow an attacker to execute arbitrary commands:
@@ -59,7 +61,7 @@ As I've already said, `escapeshellcmd` won't prevent the input string from provi
 {% endhighlight %}
 
 <div>
-<center><img src="/images/unbreakable-2-writeup/tartarsausage-4.png"></center>
+<center><img loading="lazy" src="/images/unbreakable-2-writeup/tartarsausage-4.png" alt="cf /dev/null /dev/null --checkpoint=1 --checkpoint-action=exec=&quot;ls -lah&quot;"></center>
 </div>
 
 The directory with a very long name contained a file named 'flag' that contained the flag.
@@ -79,7 +81,7 @@ This is a basic buffer overflow.
 Flag format: CTF{sha256}
 {% endhighlight %}
 
-As the description said, this was a basic buffer overflow. I've explained [buffer](http://localhost:4000/rop-with-one-gadget/) [overflow](http://localhost:4000/rop-simple/) vulnerabilities before, so I'll quickly go through the solution without an emphasis on details. The first step was to identify the input that could cause a buffer overflow. This was pretty simple, as the binary only accepted one input:
+As the description said, this was a basic buffer overflow. I've explained [buffer](/rop-with-one-gadget) [overflow](/rop-simple) vulnerabilities before, so I'll quickly go through the solution without an emphasis on details. The first step was to identify the input that could cause a buffer overflow. This was pretty simple, as the binary only accepted one input:
 
 {% highlight bash %}
 yakuhito@furry-catstation:~/ctf/unr2/bof$ ./bof
@@ -222,7 +224,7 @@ yakuhito@furry-catstation:~/ctf/unr2/bof$
 
 **Flag:** ctf{7d8637ccacd013dfe0814bc3d77760d9496997aac84d5195daf5f7e9852b4d0a}
 
-# mrrobot {#mrrobot}
+## mrrobot {#mrrobot}
 
 {% highlight bash %}
 Let's secure the network using some special routers. We need to decrypt this message first : 013032224029145C2047711D11562831021F077A1406782B28
@@ -233,7 +235,7 @@ flag = ctf{decrypt_message(sha256)}
 Reversing does not rhyme with yakuhito, and for a good reason! I'm not very good at reversing challenges, but thankfully this one was pretty easy. I opened the given binary in IDA and found the function used to encrypt the string:
 
 <div>
-<center><img src="/images/unbreakable-2-writeup/mrrobot-1.png"></center>
+<center><img loading="lazy" src="/images/unbreakable-2-writeup/mrrobot-1.png" alt="Reversing does not rhyme with yakuhito, and for a good reason!"></center>
 </div>
 
 It might look scary, but I assure you it isn't! `v11` holds the encrypted string - you can deduce that from L42. To end your suffering quicker, I'll tell you directly what the function does: it first chooses a random number from 0 to 15 that gets encoded as the first 2 characters of the resulting string. After that, it iterates over each letter of the plaintext, XORs it using the value chosen before and a vector of seemingly random characters and turns that to hex.
@@ -269,7 +271,7 @@ No matter the method you've chosen to follow, the output is the same: `CTF{Br3ak
 
 **Flag:** ctf{17ed97dbc53e4c9bf76a20a1721be46fae380c533bf4f9a2878e201fe9d8bee9}
 
-# Sherlock's Mystery {#sherlocksmistery}
+## Sherlock's Mystery {#sherlocksmistery}
 {% highlight bash %}
 We are in big trouble…
 
@@ -292,7 +294,7 @@ yakuhito@furry-catstation:~/ctf/unr2/sherlocksmistery$
 
 **Flag:** ctf{thisisthe1stflag}
 
-# small-data-leak {#smalldataleak}
+## small-data-leak {#smalldataleak}
 
 {% highlight bash %}
 I do not know what is wrong /user?id=. It\'s not working at all. All I know is that an attacker is asking us for a ransom...
@@ -303,13 +305,13 @@ Flag format: CTF{sha256}
 The given target site seems pretty basic:
 
 <div>
-<center><img src="/images/unbreakable-2-writeup/smalldataleak-1.png"></center>
+<center><img loading="lazy" src="/images/unbreakable-2-writeup/smalldataleak-1.png" alt="The given target site seems pretty basic:"></center>
 </div>
 
 However, navigating to the url given in the description returns an SQLAlchemy error:
 
 <div>
-<center><img src="/images/unbreakable-2-writeup/smalldataleak-2.png"></center>
+<center><img loading="lazy" src="/images/unbreakable-2-writeup/smalldataleak-2.png" alt="However, navigating to the url given in the description returns an SQLAlchemy error:"></center>
 </div>
 
 SQLAlchemy is a python library used for interacting with SQL databases. Since the SQL injection seems so basic, I just used `sqlmap` to exploit it. The first command shoudl identify the injection point:
@@ -531,7 +533,7 @@ yakuhito@furry-catstation:~/ctf/unr2/small-data-leak$
 
 **Flag:** ctf{70ff919c37a20d6526b02e88c950271a45fa698b037e3fb898ca68295da2fc0a}
 
-# HiddenTypo {#hiddentypo}
+## HiddenTypo {#hiddentypo}
 
 {% highlight bash %}
 A group of unethical hackers managed to extract the secret tikcket needed to unlock the safe, from the director’s computer.
@@ -608,14 +610,14 @@ yakuhito@furry-catstation:~/ctf/unr2/hiddentypo$
 {% endhighlight %}
 
 <div>
-<center><img src="/images/unbreakable-2-writeup/hiddentypo-sol.png"></center>
+<center><img loading="lazy" src="/images/unbreakable-2-writeup/hiddentypo-sol.png" alt="yakuhito@furry-catstation:~/ctf/unr2/hiddentypo$"></center>
 </div>
 
 The flag was `ctf{sha256('flag')}` - I wouldn't be surprised if someone just guessed it.
 
 **Flag:** ctf{807d0fbcae7c4b20518d4d85664f6820aafdf936104122c5073e7744c46c4b87}
 
-# casual-ctf {#casualctf}
+## casual-ctf {#casualctf}
 {% highlight bash %}
 You have all the info you need. Your goal is to get the flag and maybe learn a new protocol.
 
@@ -693,7 +695,7 @@ The script above finds `user`'s password - `sunshine`. Using those details, I lo
 
 **Flag:** ctf{87ed2735b25a9ed6f02c28db6d4a7d86e7e71aa8bddda0df1fe73fa4a860d9cc}
 
-# frameble {#frameble}
+## frameble {#frameble}
 
 {% highlight bash %}
 Just another OWASP Top 10 vulnerability.
@@ -753,7 +755,7 @@ yakuhito@furry-catstation:~/ctf/unr2/frameble$
 
 **Flag:** CTF{ce6675f186ac75938de69ba5037fa42f792e0041404456d11b1a80d072f4b547}
 
-# not-clear {#notclear}
+## not-clear {#notclear}
 
 {% highlight bash %}
 I might be close to what you think.
@@ -859,12 +861,12 @@ p.close()
 After opening the resulting pcap file in wireshark, I saw a lot of UDP packets. However, the traffic log also contained an HTTP POST request to `xor.pw`. Following the HTTP stream revealed the flag:
 
 <div>
-<center><img src="/images/unbreakable-2-writeup/notclear-flag.png"></center>
+<center><img loading="lazy" src="/images/unbreakable-2-writeup/notclear-flag.png" alt="After opening the resulting pcap file in wireshark, I saw a lot of UDP packets."></center>
 </div>
 
 **Flag:** ctf{9264bffabba79ba1c03b5569a62ad7c8eabce5d6e1e6769a206bfb40890b7b71}
 
-# war-plan {#warplan}
+## war-plan {#warplan}
 {% highlight bash %}
 There is a hidden message in this file.
 
@@ -890,14 +892,14 @@ The text contained 3 strange sequences:
 After a bit of thinking, I conclued that the 1st string should be the ciphertext, the 2nd is an alphabet and the 3rd contains the key required to decrypt the cybertext. The cybertext contained only 6 letters, so I quickly discovered that the encryption algorithm was most likely the [ADFGVX cipher](https://en.wikipedia.org/wiki/ADFGVX_cipher). I used [this tool](https://cryptii.com/pipes/adfgvx-cipher) to decrypt the final message:
 
 <div>
-<center><img src="/images/unbreakable-2-writeup/warplan-flag.png"></center>
+<center><img loading="lazy" src="/images/unbreakable-2-writeup/warplan-flag.png" alt="After a bit of thinking, I conclued that the 1st string should be the ciphertext, the 2nd is an alphabet and the 3rd contains the key req..."></center>
 </div>
 
 For some reason cryptii only decrypted the cyphertext if it was lowercase. The flag is `ctf{sha256('defendthewestgateofthefortresswithallcosts')}`
 
 **Flag:** ctf{70cca323b9e0af74985285521f5751106a34f5c0b534e3f14c24c8fca027d9fc}
 
-# alfa-cookie {#alfacookie}
+## alfa-cookie {#alfacookie}
 {% highlight bash %}
 If you are the real admin, why you keep trying?
 
@@ -907,7 +909,7 @@ Flag format: CTF{sha256}
 The site given as a target contained a simple webpage:
 
 <div>
-<center><img src="/images/unbreakable-2-writeup/alfacookie-page.png"></center>
+<center><img loading="lazy" src="/images/unbreakable-2-writeup/alfacookie-page.png" alt="The site given as a target contained a simple webpage:"></center>
 </div>
 
 Clicking on the 'Dashboard' link returned a page that read 'Try Harder!'. Upon further inspection, I discovered two cookies that were set:
@@ -999,7 +1001,7 @@ Flag format: CTF{sha256}
 The given website looked, uhh, under construction:
 
 <div>
-<center><img src="/images/unbreakable-2-writeup/underconstruction-page.png"></center>
+<center><img loading="lazy" src="/images/unbreakable-2-writeup/underconstruction-page.png" alt="The given website looked, uhh, under construction:"></center>
 </div>
 
 After signing up, there was little things that I could do, so I started analyzing the source code of the current page. The first thing that I noticed was that the app was created in Vue.js, which meant two things:
@@ -1049,7 +1051,7 @@ yakuhito@furry-catstation:~/ctf/unr2/underconstruction$
 I honestly have no idea what you're doing here. Really. The writeup ended few lines before. However, since you're already here, I can't end this post without ~~bragging that I've solved all the challenges~~ publishing a part of the scoreboard and congratulating everyone that participated in the contest.
 
 <div>
-<center><img src="/images/unbreakable-2-writeup/scoreboard.png"></center>
+<center><img loading="lazy" src="/images/unbreakable-2-writeup/scoreboard.png" alt="I honestly have no idea what you&#x27;re doing here."></center>
 </div>
 
 *now please excuse me but I have to stress over waiting for the results of the assessment test that I've prepared my scholastic personality for*

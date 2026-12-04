@@ -1,12 +1,14 @@
 ---
-title: Crypto Sorcery - Trading Cryptocurrencies Without a Trusted 3rd Party
+title: "Crypto Sorcery - Trading Cryptocurrencies Without a Trusted 3rd Party"
 author: yakuhito
 layout: post
 permalink: /crypto-sorcery-trading-cryptocurrencies-without-a-trusted-third-party
-image: /images/chia-logo.svg
+image: /images/chia-logo.png
 category: blog
+description: "An explanation of how Hash Time-Locked Contracts (HTLCs) enable trustless cross-chain atomic swaps, and the announcement of yakuSwap and its Chialisp HTLC contract, the first way to trustlessly trade between Chia and its forks."
+section: protocols
+series: yakuSwap
 ---
-
 <br/>
 
 Do you know what I hate most about cryptocurrency exchanges? It's not the fees or having to enter a lot of personal data before being allowed to do anything. It's the fact that they can select which currencies can be traded and which can't.

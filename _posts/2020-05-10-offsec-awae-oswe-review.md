@@ -1,12 +1,14 @@
 ---
-title: Offensive Security AWAE/OSWE Review
+title: "Offensive Security AWAE/OSWE Review"
 author: yakuhito
 layout: post
 permalink: /offsec-awae-oswe-review
 image: /images/offsec-awae.png
 category: blog
+description: "AWAE is not an entry-level course. While it is as challenging as you would expect any OffSec course to be, I am the living proof that you can pass it on your 1st attempt."
+section: cybersecurity
+series: offsec
 ---
-
 ## Why?
 I recently earned my OSWE. As always, I used the last few days before the exam to read reviews about other people's experiences. I couldn't find many articles about this course, so I decided to write this review.
 
@@ -15,7 +17,7 @@ I've been in the infosec industry for about one year and a half. I'm a high scho
 
 ## Prerequisites
 AWAE is an advanced-level course, so there are some prerequisites. Most of them are listed on [OffSec's site](https://www.offensive-security.com/awae-oswe/):
-<center><img src="/images/awae/prereqs.png"></center>
+<center><img loading="lazy" src="/images/awae/prereqs.png" alt="AWAE is an advanced-level course, so there are some prerequisites. Most of them are listed on OffSec&#x27;s site:"></center>
 I need to point out that knowing a scripting language is essential: during the course and the exam, you'll be expected to write code that exploits the vulnerabilities you found. Being familiar with a language like python (and its requests library) will give you a considerable time advantage during the exam. 
 
 ## The course

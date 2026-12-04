@@ -5,15 +5,44 @@ layout: default
 <article class="post">
   <h1>{{ page.title }}</h1>
 
-  <center><img src="{{page.image}}" class="post-image" alt="post image"></center>
+  {% if page.image %}
+  <center><img src="{{ page.image }}" class="post-image" alt="{{ page.title }}"></center>
+  {% endif %}
 
   <div class="entry">
   	<!-- Found any errors in this post? Dm me on twitter: @yakuhito. Thanks! -->
     {{ content }}
   </div>
 
-  <div class="date">
+  {% if page.original_url %}
+  <p class="republished">First published on the FireAcademy.io blog.</p>
+  {% endif %}
+  {% if page.canonical_url %}
+  <p class="republished">First published on the <a href="{{ page.canonical_url }}">Chia blog</a>.</p>
+  {% endif %}
+
+  <p class="date">
     Published on {{ page.date | date: "%B %e, %Y" }}
-  </div>
+    (<a class="plain-text" href="{{ page.url | append: '.txt' | replace: '/.txt', '.txt' }}">plain text version</a>)
+  </p>
+
+  {% if page.series %}
+    {% assign series_posts = site.posts | where: "series", page.series | series_order %}
+    {% if series_posts.size > 1 %}
+    <nav class="series" aria-label="Related">
+      <p class="series-heading">Related</p>
+      <ul class="posts">
+        {% for item in series_posts %}
+        {% unless item.url == page.url %}
+        <li class="post">
+          <span class="special-colour">>> </span>
+          <a href="{{ item.url }}">{{ item.title }}</a>
+        </li>
+        {% endunless %}
+        {% endfor %}
+      </ul>
+    </nav>
+    {% endif %}
+  {% endif %}
 
 </article>

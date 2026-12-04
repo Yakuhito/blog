@@ -72,8 +72,28 @@ body {
   color: var(--darkGray);
 }
 
-h1.page-heading {
+.page-heading {
   color: var(--heading);
+}
+
+.blog-index {
+  h2.section-label {
+    margin: 0;
+    font-family: $helvetica;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1.4;
+    color: inherit;
+  }
+
+  ul.posts {
+    margin: 0;
+    padding-left: 0;
+
+    li {
+      padding-left: 4ch;
+    }
+  }
 }
 
 h2.countdown-text {
@@ -132,9 +152,6 @@ h1, h2, h3, h4, h5, h6 {
 
 h1 {
   font-size: 30px;
-  a {
-    color: inherit;
-  }
 }
 
 h2 {
@@ -160,7 +177,15 @@ a{
   cursor: pointer;
   &:hover, &:active {
     color: var(--special);
+    text-decoration: underline;
   }
+}
+
+a.post-entry:hover,
+a.post-entry:active,
+#htb-badge:hover,
+#htb-badge:active {
+  text-decoration: none;
 }
 
 
@@ -293,6 +318,53 @@ img {
   font-weight: 300;
   font-size: 28px;
   letter-spacing: 1px;
+  line-height: 1.7;
+
+  @include mobile {
+    line-height: 1.4;
+  }
+
+  a {
+    color: inherit;
+
+    &:hover, &:active {
+      color: #42dafa;
+      text-decoration: none;
+    }
+  }
+}
+
+a.plain-text {
+  font-size: inherit;
+  font-style: inherit;
+}
+
+.series {
+  float: none;
+  clear: both;
+  margin-top: 0.25em;
+  text-align: left;
+  font-size: inherit;
+  font-family: inherit;
+
+  a {
+    margin-left: 0;
+    color: var(--blue);
+    text-align: left;
+    font-weight: inherit;
+    letter-spacing: normal;
+  }
+
+  ul.posts {
+    margin: 0;
+    padding-left: 0;
+  }
+}
+
+.series-heading {
+  margin: 0 0 0.15em;
+  font-weight: 600;
+  text-align: left;
 }
 
 .site-description {
@@ -305,7 +377,7 @@ img {
   }
 }
 
-nav {
+.masthead nav {
   float: right;
   margin-top: 23px; // @TODO: Vertically middle align
   font-family: $helveticaNeue;
@@ -325,9 +397,18 @@ nav {
     font-weight: 300;
     letter-spacing: 1px;
 
+    &:hover, &:active {
+      text-decoration: none;
+    }
+
     @include mobile {
       margin: 0 10px;
       color: var(--blue);
+
+      &:hover, &:active {
+        color: var(--special);
+        text-decoration: underline;
+      }
     }
   }
 }

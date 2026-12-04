@@ -1,18 +1,19 @@
 ---
-title: 'An Interesting Way to Evade AV'
+title: "An Interesting Way to Evade AV"
 author: yakuhito
 layout: post
-permalink: an-interesting-way-to-evade-av
+permalink: /an-interesting-way-to-evade-av
 image: /images/av-evasion/virus-total-header.png
 category: blog
+description: "A (supposedly new) way for malware to avoid detection. The main idea behind my approach is to take a harmless binary and add some purposely vulnerable functionality."
+section: cybersecurity
 ---
-
-# Introduction
+## Introduction
 
 Antivirus Software can't protect you against all kinds of malware. While detection techniques evolve every day, malware authors don't just sit and watch how their binaries get quarantined<!-- *cough* got the COVID pun? *cough*--><!--yes, that was a pun inside a pun explanation-->. In this article, I'll present a (supposedly) new way of avoiding detection. Keep in mind that I'm not an expert, so this article might contain some technical mistakes (if you spot one, please contact me so I can correct it).
 
 <div>
-<center><img src="/images/av-evasion/virus-total-fragment.png"></center>
+<center><img loading="lazy" src="/images/av-evasion/virus-total-fragment.png" alt="Antivirus Software can&#x27;t protect you against all kinds of malware."></center>
 </div>
 
 ## The Approach

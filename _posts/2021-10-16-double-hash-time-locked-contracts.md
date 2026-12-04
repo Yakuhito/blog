@@ -1,12 +1,14 @@
 ---
-title: Double-Hash Time-Locked Contracts
+title: "Double-Hash Time-Locked Contracts"
 author: yakuhito
 layout: post
 permalink: /double-hash-time-locked-contracts
 image: /images/dhtlc.png
 category: blog
+description: "Introducing Double-Hash Time-Locked Contracts (DHTLCs), a modified version of HTLCs that cuts cross-chain atomic swap time almost in half by letting transactions confirm in parallel instead of sequentially."
+section: protocols
+series: yakuSwap
 ---
-
 HTLC-based cross-chain swaps take a little bit too long, don't they?
 
 ## Intro

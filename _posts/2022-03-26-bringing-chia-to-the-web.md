@@ -1,12 +1,13 @@
 ---
-title: Twitter Thread - Bringing Chia to the Web
+title: "Twitter Thread - Bringing Chia to the Web"
 author: yakuhito
 layout: post
 permalink: /bringing-chia-to-the-web
 image: /images/twitter.png
 category: blog
+description: "The announcement of GreenWeb.js (a web3.js-equivalent library for Chia), the Leaflet node proxy, and FireAcademy.io to enable browser-based Chia dApps."
+section: protocols
 ---
-
 [Original thread](https://twitter.com/yakuh1t0/status/1507773639554445319)
 
 --
@@ -51,7 +52,7 @@ The Ethereum community came up with a pretty elegant solution to these issues: w
 Okay, so how do we go about doing this? In a perfect universe, the browser would interact directly to a Chia node / wallet, no intermediaries or 3rd party libraries required.
 
 <div>
-<center><img src="/images/bringing-chia-to-the-web/1.jpeg"></center>
+<center><img loading="lazy" src="/images/bringing-chia-to-the-web/1.jpeg" alt="Okay, so how do we go about doing this?"></center>
 </div>
 
 --
@@ -79,7 +80,7 @@ The main goal is to create a 'wrapper' that allows developers to interact with m
 Another good example is the problem mentioned previously. Want to interact with a full node? You don't need to worry about the custom serialization part - GreenWeb.js will take care of it for you.
 
 <div>
-<center><img src="/images/bringing-chia-to-the-web/2.jpeg"></center>
+<center><img loading="lazy" src="/images/bringing-chia-to-the-web/2.jpeg" alt="Another good example is the problem mentioned previously."></center>
 </div>
 
 --
@@ -91,7 +92,7 @@ Unfortunately, making Chia webapps a reality is not that simple either. The seco
 To solve this issue, I had to create Leaflet ( [https://github.com/FireAcademy/Leaflet](https://github.com/FireAcademy/Leaflet) ). It's kind of a proxy between the browser and the full node: it receives connections on port 18444 and forwards them to port 8444 while taking care of the certificate stuff.
 
 <div>
-<center><img src="/images/bringing-chia-to-the-web/3.jpeg"></center>
+<center><img loading="lazy" src="/images/bringing-chia-to-the-web/3.jpeg" alt="To solve this issue, I had to create Leaflet ( https://github.com/FireAcademy/Leaflet )."></center>
 </div>
 
 --
@@ -103,7 +104,7 @@ However, that means that people have to run something on top of the wallet softw
 Time for the second announcement: [@fireacademyio](https://twitter.com/fireacademyio) - a centralized service that provides on-demand access to Leaflet nodes 🔥
 
 <div>
-<center><img src="/images/bringing-chia-to-the-web/4.jpeg"></center>
+<center><img loading="lazy" src="/images/bringing-chia-to-the-web/4.jpeg" alt="Time for the second announcement: @fireacademyio - a centralized service that provides on-demand access to Leaflet nodes 🔥"></center>
 </div>
 
 --

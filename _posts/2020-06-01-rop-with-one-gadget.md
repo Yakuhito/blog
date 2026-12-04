@@ -1,11 +1,13 @@
 ---
-title: Solving a ROP Challenge with one_gadget
+title: "Solving a ROP Challenge with one_gadget"
 author: yakuhito
 layout: post
 image: /images/ecsc-ro.jpeg
 category: blog
+description: "A step-by-step walkthrogugh of a ROP binary exploitation challenge (baby-rop from ECSC 2020 Quals) requiring libc leaks and shell popping via one_gadget."
+section: cybersecurity
+series: rop
 ---
-
 ## Introduction
 As a beginner in the CTF world, I just skipped the 'pwn' and 'rev' categories. The challenges seemed too hard for me to solve. This year, however, I decided that I needed to improve and be able to at least solve some basic ones. With that in mind, I participated to [Sin__](https://twitter.com/mztropics)'s beginner rev course, which included as much pwn concepts as reversing ones. When I saw the baby-rop challege during the ECSC 2020 Quals, I knew I needed to solve it.
 
@@ -13,7 +15,7 @@ EDIT: It is worth mentioning that one_gadget is not the ideal tool in this situa
 
 ## Mission Briefing
 
-![Challenge Description](/images/baby-rop/desc.png)
+![Challenge Description](/images/baby-rop/desc.png){: loading="lazy"}
 
 At the time of writing this article, the challenge files & description are available on [CyberEDU](https://cyberedu.ro/). If you want to follow this article, you can get the binary from there (it's free!). Running checksec returns the following output:
 
@@ -78,7 +80,7 @@ $ python crash.py
 $
 {% endhighlight %}
 
-![gdb-peda crash](/images/baby-rop/gdb-1.png)
+![gdb-peda crash](/images/baby-rop/gdb-1.png){: loading="lazy"}
 
 
 ## Finding the Exact Offset for RIP
@@ -116,7 +118,7 @@ io.interactive()
 
 After running it, we can see the return address changed to 0x6261616161616169:
 
-![gdb-peda crash 2](/images/baby-rop/gdb-2.png)
+![gdb-peda crash 2](/images/baby-rop/gdb-2.png){: loading="lazy"}
 
 The RIP offset can now be easily found using cyclic_find:
 
@@ -148,7 +150,7 @@ io.interactive()
 
 The program above sends 264 'A's (you could call that a padding) and then 8 'B's. The RIP (which is 8 bytes long) will be overwritten with the 'B's only if the offset is correct.
 
-![gdb-peda crash 3](/images/baby-rop/gdb-3.png)
+![gdb-peda crash 3](/images/baby-rop/gdb-3.png){: loading="lazy"}
 
 It worked! This concludes our OSCP bof preparation :)
 
@@ -305,7 +307,7 @@ $
 
 I used [this tool](https://libc.nullbyte.cat/?q=_IO_puts%3A5a0) to find the potential versions of libc based on the last 3 nibbles of the address. The following results were shown:
 
-![LIBC Search Matches](/images/baby-rop/libc-matches.png)
+![LIBC Search Matches](/images/baby-rop/libc-matches.png){: loading="lazy"}
 
 In an ideal situation, there would be only one result. However, we can still find the good library using simple logic. The first 4 libraries are 32-bit, so they're out. The last 3 have the same offsets, so any of them can be used. Just select one of them and click 'download'.
 
@@ -461,7 +463,7 @@ $
 
 Please, don't close this page just yet. This is a pretty common problem, so I decided to include it in this article. Let's uncomment the line that attaches gdb to the process and re-run the program:
 
-![GDB crashes when it shouldn't](/images/baby-rop/gdb-final-crash.png)
+![GDB crashes when it shouldn't](/images/baby-rop/gdb-final-crash.png){: loading="lazy"}
 
 The instruction that crashed the program tried to access $rbp - 0x78. However, the value of the RBP register is 0x4141414141414141, which indicates that it has been overwritten by our payload. We need to set RBP to a writeable portion of the stack. gdb's 'vmmap' command returns all memory blocks used by the program and their permissions, which is very helpful in this case:
 

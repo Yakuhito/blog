@@ -1,10 +1,12 @@
 ---
-title: Writing a Ransomware in Python
+title: "Writing a Ransomware in Python"
 author: yakuhito
 layout: post
-permalink: writing-a-ransomware
+permalink: /writing-a-ransomware
 image: /images/writing-a-ransomware/writing-a-ransomware.jpg
 category: blog
+description: "In this blog post, I show how easy it is to write a simple Python ransomware program that encrypts files with Salsa20 (keys encrypted with RSA)."
+section: cybersecurity
 ---
 In this blog post I’ll showcase how easy it is to write a simple ransomware program.
 

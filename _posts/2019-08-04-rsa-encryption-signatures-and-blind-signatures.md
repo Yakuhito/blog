@@ -1,10 +1,13 @@
 ---
-title: 'RSA: Encryption, Signatures and Blind Signatures'
+title: "RSA: Encryption, Signatures and Blind Signatures"
 author: yakuhito
 layout: post
-permalink: rsa-encryption-signatures-and-blind-signatures
+permalink: /rsa-encryption-signatures-and-blind-signatures
 image: /images/rsa-encryption-signatures-and-blind-signatures/rsa-encryption-signatures-and-blind-signatures.jpg
 category: blog
+description: "A simple introduction to RSA (Rivest-Shamir-Adleman) encryption, signatures, and blind signatures from the perspective of a CTF player."
+section: cybersecurity
+series: rsa
 ---
 <blockquote>
   <p>
@@ -38,7 +41,7 @@ Let&#8217;s take another example. 4 * 16 (mod 5):
 Also, a good example from Wikipedia:
 
 <div>
-<center><img src="/images/rsa-encryption-signatures-and-blind-signatures/image-2.png"></center>
+<center><img loading="lazy" src="/images/rsa-encryption-signatures-and-blind-signatures/image-2.png" alt="Also, a good example from Wikipedia:"></center>
 </div>
 
 
@@ -72,7 +75,7 @@ OK. Now we have the public and the private key. Before I teach you how to encryp
 ## 2. RSA Encryption and Decryption
 
 
-<center><img src="/images/rsa-encryption-signatures-and-blind-signatures/image-3.png"></center>
+<center><img loading="lazy" src="/images/rsa-encryption-signatures-and-blind-signatures/image-3.png" alt="2. RSA Encryption and Decryption"></center>
 
 In the above equation, x is any number smaller than n, and N, e, d are previously calculated (or chosen). This equation is the fundamental principle of RSA. This is a bit harder to prove, so I&#8217;ll let it up to the reader to demonstrate it. To encrypt a number m (which we will call a message), we use the following function:
 
@@ -95,7 +98,7 @@ Does the last equation ring a bell? If it doesn&#8217;t, read this part of the a
 ## 3. RSA Signatures
 
 
-<center><img src="/images/rsa-encryption-signatures-and-blind-signatures/image-3.png"></center>
+<center><img loading="lazy" src="/images/rsa-encryption-signatures-and-blind-signatures/image-3.png" alt="3. RSA Signatures"></center>
 
 It can also tell us another thing: we can change e with d (our public key with our private one) and RSA will still work. But why would anyone need this, you may ask. Well, let me introduce you to the concept of digital signatures.
 

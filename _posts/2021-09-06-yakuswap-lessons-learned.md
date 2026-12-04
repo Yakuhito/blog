@@ -1,12 +1,14 @@
 ---
-title: yakuSwap - Lessons Learned
+title: "yakuSwap - Lessons Learned"
 author: yakuhito
 layout: post
 permalink: /yakuSwap-lessons-learned
-image: /images/chia-logo.svg
+image: /images/chia-logo.png
 category: blog
+description: "A list of lessons learned from building yakuSwap and releasing v0.0.4: mempool DoS defenses, presentation, Chialisp optimizations, and UX improvements."
+section: protocols
+series: yakuSwap
 ---
-
 <br/>
 
 Having a Discord server and listening to my users' suggestions was a very good decision.
@@ -74,7 +76,7 @@ It was all in my mind. The [commit that made the change to the contract](https:/
 
 A lot of people got worried by the 'unsafe' keywork in the opcode's name, so that commit probably also improved the project's credibility.
 
-# YOLO
+## YOLO
 
 I [posted a Tweet](https://twitter.com/yakuh1t0/status/1427245947705335815?s=20) that addressed Bram Cohen, the 'father' of Chia (and BitTorrent). I had hoped he'd view my project and say something about it, but probably my tag got lost among the thousands of notifications he receives daily - still, I don't regret trying and I'm sure I'll get his attention some day. (EDIT: [I did it!](https://twitter.com/bramcohen/status/1434949430063468545?s=20))
 

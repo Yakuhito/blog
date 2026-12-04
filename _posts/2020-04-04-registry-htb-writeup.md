@@ -1,12 +1,13 @@
 ---
-title: Registry &#8211; HackTheBox WriteUp
+title: "Registry - HackTheBox Write-Up"
 author: yakuhito
 layout: post
-permalink: registry-htb-writeup
+permalink: /registry-htb-writeup
 image: /images/registry-htb-writeup/registry-htb-writeup.jpeg
 category: htb
+description: "Registry from HackTheBox just retired today. I learned how to use a backup program called restic. Its IP address is 10.10.10.159 and I added it to /etc/hosts as registry.htb."
+section: htb
 ---
-
 ## Summary
 
 Registry just retired today. I had lots of fun solving it and I learned how to use a backup program called restic. Its IP address is ‘10.10.10.159’ and I added it to ‘/etc/hosts’ as ‘registry.htb’. Without further ado, let’s jump right in!
@@ -50,13 +51,13 @@ root@fury-battlestation:~/htb/blog/registry#
 Ports 80 and 443 served the same, default nginx page:
 
 <div>
-<center><img src="/images/registry-htb-writeup/image-29.png"></center>
+<center><img loading="lazy" src="/images/registry-htb-writeup/image-29.png" alt="Ports 80 and 443 served the same, default nginx page:"></center>
 </div>
 
 Dirb found a directory called ‘install’, however, I discovered it was a non-ASCII file by accessing it:
 
 <div>
-<center><img src="/images/registry-htb-writeup/image-30.png"></center>
+<center><img loading="lazy" src="/images/registry-htb-writeup/image-30.png" alt="Dirb found a directory called ‘install’, however, I discovered it was a non-ASCII file by accessing it:"></center>
 </div>
 
 I then downloaded the file to my computer and used the ‘file’ program to see if the data isn’t just garbage:
@@ -149,7 +150,7 @@ root@fury-battlestation:~/htb/blog/registry#
 ‘docker.registry.htb’ returned a blank page:
 
 <div>
-<center><img src="/images/registry-htb-writeup/image-31.png"></center>
+<center><img loading="lazy" src="/images/registry-htb-writeup/image-31.png" alt="‘docker.registry.htb’ returned a blank page:"></center>
 </div>
 
 After reading about Docker Registries online, I tried getting a list of available dockers by accessing the following URL:
@@ -585,7 +586,7 @@ root@fury-battlestation:~/htb/blog/registry#
 The password of the admin account was… strawberry 🙂 I used those credentials to log in:
 
 <div>
-<center><img src="/images/registry-htb-writeup/image-32.png"></center>
+<center><img loading="lazy" src="/images/registry-htb-writeup/image-32.png" alt="The password of the admin account was… strawberry 🙂 I used those credentials to log in:"></center>
 </div>
 
 ## Pivoting to www-data
@@ -606,11 +607,11 @@ https://registry.htb/bolt/bolt/files
 {% endhighlight %}
 
 <div>
-<center><img src="/images/registry-htb-writeup/image-33.png"></center>
+<center><img loading="lazy" src="/images/registry-htb-writeup/image-33.png" alt="https://registry.htb/bolt/bolt/files"></center>
 </div>
 
 <div>
-<center><img src="/images/registry-htb-writeup/image-34.png"></center>
+<center><img loading="lazy" src="/images/registry-htb-writeup/image-34.png" alt="https://registry.htb/bolt/bolt/files"></center>
 </div>
 
 You might remember the backup.php file. That file resets the ‘bolt’ folder every few minutes, so it’s perfectly normal for files to disappear. I didn’t manage to find a workaround; I just re-uploaded them 🙂
@@ -625,13 +626,13 @@ https://registry.htb/bolt/bolt/file/edit/config/config.yml
 The allowed file extensions list can be found on line #240. I added php at the beginning of that list:
 
 <div>
-<center><img src="/images/registry-htb-writeup/image-35-1024x497.png"></center>
+<center><img loading="lazy" src="/images/registry-htb-writeup/image-35-1024x497.png" alt="The allowed file extensions list can be found on line #240. I added php at the beginning of that list:"></center>
 </div>
 
 After I clicked the ‘Save’ button, I uploaded ‘yakuhito.php’, which was just ‘yakuhito.jpg’ with a different name. I then accessed the file and added a ‘cmd’ parameter to see if I had achieved command execution:
 
 <div>
-<center><img src="/images/registry-htb-writeup/image-36.png"></center>
+<center><img loading="lazy" src="/images/registry-htb-writeup/image-36.png" alt="After I clicked the ‘Save’ button, I uploaded ‘yakuhito.php’, which was just ‘yakuhito.jpg’ with a different name."></center>
 </div>
 
 It worked! This time, however, I didn’t spawn a reverse shell.

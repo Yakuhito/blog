@@ -23,7 +23,7 @@ var c2 = document.getElementById('c2');
 function updateTime() {
 	var date_now = new Date();
 	var seconds = Math.floor((release_date.getTime() - date_now.getTime()) / 1000);
-	if(sessionStorage.getItem('theme') == null || sessionStorage.getItem('theme') == 'light') {
+	if(localStorage.getItem('theme') == null || localStorage.getItem('theme') == 'light') {
 		draw(c2, seconds % 10000);
 		draw(c1, Math.floor(seconds / 10000) % 10000, "#42dafa");
 	} else {

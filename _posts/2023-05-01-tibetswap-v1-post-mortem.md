@@ -1,21 +1,23 @@
 ---
-title: TibetSwap V1 - Post-Mortem
+title: "TibetSwap V1 - Post-Mortem"
 author: yakuhito
 layout: post
 permalink: /tibetswap-v1-post-mortem
-image: images/tibetswap.jpg
+image: /images/tibetswap.jpg
 category: blog
+description: "Post-mortem of a security incident affecting TibetSwap v1. On April 26th, 2o23, we confirmed a critical bug in the TibetSwap v1 puzzles."
+section: protocols
+series: tibetswap
 ---
-
 On April 26th, we confirmed a critical bug in the TibetSwap v1 puzzles. A tweet asking users to withdraw their liquidity was released shortly after, and there is no evidence of the bug being exploited to steal any funds. This article will provide more details on what happened, the bug, and our path going forward.
 
-# What Happened
+## What Happened
 
 At 13:57, [fizpawiz](https://twitter.com/fizpawiz) sent me a message on Keybase detailing a possible bug in the code. I saw the message less than 10 minutes later and headed back to my dorm to investigate. In the next hour, I confirmed the bug, chose the best course of action (notice to withdraw + make repository that contains code private), and got in touch with [jde5011](https://twitter.com/jde5011) for advice.
 
 By 15:17, we discussed the strategy and devised an appropriate tweet. [The notice](https://twitter.com/TibetSwap/status/1651349956060667906) was posted at 15:18. Thanks to the collective effort of the Chia community, the word spread quickly, and 50% of the liquidity was withdrawn within the first hour. I closely monitored withdrawals, reviewing errors and assisting people that experienced issues. Two hours after the initial notice, 2/3 of the liquidity was withdrawn. After the first 24 hours, less than 1% of the assets remained in the protocol.
 
-# The Bug
+## The Bug
 
 The bug resided in the communication mechanism between the pair singleton and the liquidity TAIL. In short, the two communicate via two announcements for each mint or burn operation. The singleton creates an announcement based on the desired operation ("mint" or "burn"), the CAT's coin id, and the number of tokens being burned or minted. The TAIL then creates an announcement based on the operation being performed - either "mint" or "burn."
 
@@ -23,7 +25,7 @@ While this mechanism is similar to the one `p2_singleton` uses and seems secure 
 
 The fix is simple: include the pair coin id in the announcements, thus preventing two singletons from locking onto the same CAT by making sure they produce and consume different announcements for each spend. However, TibetSwap was made to be immutable and have no admin keys, meaning that even the smallest code change requires a new deployment.
 
-# Moving Forward
+## Moving Forward
 
 Security is a top priority for TibetSwap. While the bug is fixed now, we believe the best course of action is to go back to testnet for at least two weeks.
 
@@ -32,7 +34,7 @@ Following the community's advice, we're also starting a bug bounty program! Tibe
 Lastly, this is an opportunity to be even more transparent. While our code remains open-source, we recognize it may still be challenging to start exploring it. With that in mind, I created a follow-up video to my talk at XCH London, where I discussed the overall design of TibetSwap. The slides, video, and more resources can be found in the new [SECURITY.md file](https://github.com/Yakuhito/tibet/blob/master/SECURITY.md) from the main repository of the project.
 
 
-# Thanks
+## Thanks
 
 First off, please take a few seconds to react to [this tweet](https://twitter.com/TibetSwap/status/1651667211336171520?s=20). Both [fizpawiz](https://twitter.com/fizpawiz) and [jde5011](https://twitter.com/jde5011) deserve infinitely many more kudos than they got, as do the other community members that contributed to TibetSwap V1's development out of the goodness of their hearts, without expecting anything in return. These people are heroes!
 

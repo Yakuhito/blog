@@ -1,12 +1,14 @@
 ---
-title: warp.green ERC-20 Bridge - Post-Mortem
+title: "warp.green ERC-20 Bridge - Post-Mortem"
 author: yakuhito
 layout: post
 permalink: /warpdotgreen-erc20bridge-post-mortem
-image: images/warpdotgreen.png
+image: /images/warpdotgreen.png
 category: blog
+description: "Post-mortem of a security incident affecting the warp.green ERC-20 Bridge. On August 23, 2026, warp.green's ERC-20 Bridge application was drained of almost all USDC. The funds have been replenished as part of an agreement with Chia Network, Inc., and the protocol will resume in October 2026 after the fix is validated."
+section: protocols
+series: warpgreen
 ---
-
 **TL;DR**: On August 23, 2026, warp.green's ERC-20 Bridge application was drained of almost all USDC. The funds have been replenished as part of an agreement with Chia Network, Inc., and the protocol will resume in October 2026 after the fix is validated. After a thorough investigation, we were unable to link the attacker's wallets to a real identity. 
 
 ## The Bug

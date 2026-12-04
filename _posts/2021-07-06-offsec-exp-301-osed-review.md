@@ -1,12 +1,14 @@
 ---
-title: Offensive Security EXP-301/OSED Review
+title: "Offensive Security EXP-301/OSED Review"
 author: yakuhito
 layout: post
 permalink: /offsec-exp301-osed-review
 image: /images/offsec-osed.png
 category: blog
+description: "The EXP-301/OSED course focuses on exploit development, covering topics such as buffer/SEH overflows, DEP/ASLR bypasses, custom shellcode, and format string exploits. The exam has been the hardest I’ve ever taken."
+section: cybersecurity
+series: offsec
 ---
-
 ## Intro
 Unless you've been living without an internet connection for the past few months, you've probably heard of Offensive Security's new course, Windows User Mode Exploit Development (WUMED or EXP-301). OSED is one of the three certifications which make up the new OSCE3. The course focuses on exploit development, covering topics such as buffer/SEH overflows, DEP/ASLR bypasses, custom shellcode, and format string exploits.
 
@@ -18,7 +20,7 @@ I've never felt confident in my binary exploitation skills, even though [I passe
 ## Prerequisites
 While the course was labeled 'intermediate-level' by Offensive Security, I wouldn't advise any beginners to enroll unless they've got a few basic skills beforehand. Here's the prerequisites OffSec lists on their site:
 
-<center><img src="/images/wumed/prereqs.png"></center>
+<center><img loading="lazy" src="/images/wumed/prereqs.png" alt="While the course was labeled &#x27;intermediate-level&#x27; by Offensive Security, I wouldn&#x27;t advise any beginners to enroll unless they&#x27;ve got a f..."></center>
 
 I was familiar with all of the concepts presented in the [course syllabus](https://www.offensive-security.com/documentation/EXP301-syllabus.pdf). It would be a good idea to watch [this series from LiveOverflow](https://youtube.com/playlist?list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN) before you start your lab - at least the first few videos.
 
