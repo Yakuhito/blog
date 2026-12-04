@@ -1,12 +1,13 @@
 ---
 layout: post
-title: "A dApp Developer's Perspective on Rue v. Chialisp"
+title: "A dApp Developer’s Perspective on Rue v. Chialisp"
 author: yakuhito
 permalink: /rue-vs-chialisp
 category: blog
 section: protocols
 description: "A comparison between Chialisp and Rue based on my experience adapting 39 puzzles from Chialisp to Rue and benchmarking the results."
 original_url: https://blog.fireacademy.io/p/rue-vs-chialisp
+image: /images/rue-vs-chialisp/cover.jpg
 ---
 
 One of Chia’s biggest advantages over Bitcoin is its programmability: each coin’s logic is expressed as a set of ChiaLisp Virtual Machine (CLVM) instructions, allowing Chia coins to operate in ways that turn them into vaults, tokens (CATs/NFTs), and even dApps (e.g., TibetSwap). That said, CLVM is more like assembly code - designed for machines to understand first, then for humans, which is why higher-order programming languages such as Chialisp are used to code puzzles.

@@ -8,6 +8,7 @@ section: protocols
 description: "A post on how Chia's on-chain programming environment is different, and how different primitives were built to go around the constraints. More plainly, the evolution of Chia dApps. My article for the This Week in Chia (TWIC) Special Edition distributed at Chia Toronto 2026."
 series: primitives
 original_url: https://blog.fireacademy.io/p/programmable-coins
+image: /images/programmable-coins/cover.jpg
 ---
 
 As Bitcoin got popular, people realized blockchains could be used for more than just transfers - they could be a layer where advanced logic is trustlessly executed. This led to Ethereum, where, apart from user accounts, there are on-chain contracts - special addresses where you can send money and/or instructions and custom programs are executed. These programs are public, have persistent storage, and are allowed to send ether and/or instructions to other addresses as well.

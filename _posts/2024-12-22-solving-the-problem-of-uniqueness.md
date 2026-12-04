@@ -8,6 +8,7 @@ section: protocols
 description: "A post detailing a previously proposed solution for the problem of uniqueness, why it doesn't work on Chia, and what does work."
 series: primitives
 original_url: https://blog.fireacademy.io/p/solving-the-problem-of-uniqueness
+image: /images/solving-the-problem-of-uniqueness/cover.jpg
 ---
 
 *Note: This is the second post of a 3-part series. [Part 1](/uniqueness-on-chain). [Part 3](/announcing-catalog-and-xchandles).*

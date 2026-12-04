@@ -25,6 +25,7 @@ $georgia: Georgia, serif;
 html, html[data-theme="light"] {
   --heading: #000000;
   --special: #42dafa;
+  --link-hover: #42dafa;
   --blue: #42dafa;
   --black: #000;
   --darkerGray: #222;
@@ -43,6 +44,7 @@ html, html[data-theme="light"] {
 html[data-theme="dark"] {
   --heading: #42ff20;
   --special: #42ff20;
+  --link-hover: #42de31;
   --blue: #42ff20;
   --black: #42ff20;
   --darkerGray: #42ff20;
@@ -176,7 +178,7 @@ a{
   text-decoration: none;
   cursor: pointer;
   &:hover, &:active {
-    color: var(--special);
+    color: var(--link-hover);
     text-decoration: underline;
   }
 }
@@ -334,6 +336,11 @@ img {
   }
 }
 
+html[data-theme="dark"] .site-name a:hover,
+html[data-theme="dark"] .site-name a:active {
+  color: var(--link-hover);
+}
+
 a.plain-text {
   font-size: inherit;
   font-style: inherit;
@@ -353,6 +360,10 @@ a.plain-text {
     text-align: left;
     font-weight: inherit;
     letter-spacing: normal;
+
+    &:hover, &:active {
+      color: var(--link-hover);
+    }
   }
 
   ul.posts {
@@ -398,6 +409,7 @@ a.plain-text {
     letter-spacing: 1px;
 
     &:hover, &:active {
+      color: var(--link-hover);
       text-decoration: none;
     }
 
@@ -406,10 +418,18 @@ a.plain-text {
       color: var(--blue);
 
       &:hover, &:active {
-        color: var(--special);
+        color: var(--link-hover);
         text-decoration: underline;
       }
     }
+  }
+}
+
+html[data-theme="dark"] .masthead nav a {
+  color: var(--blue);
+
+  &:hover, &:active {
+    color: var(--link-hover);
   }
 }
 

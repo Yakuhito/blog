@@ -8,6 +8,7 @@ section: protocols
 description: "A post explaining the need and design of liquidity farms in the context of blockchains, plus why the DIG Network needs them on Chia."
 series: primitives
 original_url: https://blog.fireacademy.io/p/reward-distributors-101
+image: /images/reward-distributors-101/cover.png
 ---
 
 If you’ve been in crypto for some time, you’re familiar with the concept of liquidity farms - contracts where users lock liquidity tokens to continuously receive rewards for every second the assets are stored, all while being able to withdraw the underlying assets at any time. In this post, I’d like to shine some light on how they work and how the main trick is used in a new app that will soon be live on Chia.

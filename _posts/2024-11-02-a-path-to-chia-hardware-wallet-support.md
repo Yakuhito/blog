@@ -7,6 +7,7 @@ category: blog
 section: protocols
 description: "Chia community members have been asking for Ledger support for quite some time. I managed to sign Chia transactions with my Ledger, Trezor, and Tangem cards yesterday. Here's how."
 original_url: https://blog.fireacademy.io/p/a-path-to-chia-hardware-wallet-support
+image: /images/a-path-to-chia-hardware-wallet-support/cover.jpg
 ---
 
 I managed to sign Chia transactions with my Ledger, Trezor, and Tangem cards yesterday. Here’s how.

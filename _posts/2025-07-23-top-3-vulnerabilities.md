@@ -7,6 +7,7 @@ category: blog
 section: protocols
 description: "A curated list of interesting bugs I found during CircuitDAO's Cantina bug bounty contest. I ranked 1st across all participants and was the only one to report these vulnerabilities. These show things Chialisp programmers should be careful about when designing and writing puzzles."
 original_url: https://blog.fireacademy.io/p/top-3-vulnerabilities-i-found-in
+image: /images/top-3-vulnerabilities-i-found-in/cover.png
 ---
 
 [CircuitDAO](https://circuitdao.com/), a CDP protocol for Chia, recently held a [public bug bounty competition](https://cantina.xyz/competitions/7d650b99-8a40-49d1-9b65-2b060accfbb7). CDP protocols - like MakerDAO, for those familiar with the Ethereum DeFi landscape - allow users to borrow an asset (BYC) based on collateral deposited in another asset (XCH). Users pay interest on their loans, part of which is distributed to BYC holders who stake it in savings vaults. Whenever the collateral value goes below a certain threshold, the assets are liquidated in an auction, ensuring BYC stays overcollateralized and maintains its \$1 peg.

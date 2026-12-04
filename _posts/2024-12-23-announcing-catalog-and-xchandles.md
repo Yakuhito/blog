@@ -8,6 +8,7 @@ section: protocols
 description: "A post announcing the first dApps to act as decentralized registries on Chia now that the problem of uniquenes has been solved: XCHandles (decentralized name system) and CATalog (decentralized database of CAT details)."
 series: primitives
 original_url: https://blog.fireacademy.io/p/announcing-catalog-and-xchandles
+image: /images/announcing-catalog-and-xchandles/cover.png
 ---
 
 *Note: This is the third post of a 3-part series. [Part 1](/uniqueness-on-chain). [Part 2](/solving-the-problem-of-uniqueness).*

@@ -8,6 +8,7 @@ section: protocols
 description: "An explanation of why Chia (coinset model) dApps couldn't be as complex as Ethereum ones yet."
 series: primitives
 original_url: https://blog.fireacademy.io/p/uniqueness-on-chain
+image: /images/uniqueness-on-chain/cover.jpg
 ---
 
 *Note: This is the first post of a 3-part series. [Part 2](/solving-the-problem-of-uniqueness). [Part 3](/announcing-catalog-and-xchandles).*

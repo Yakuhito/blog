@@ -1,12 +1,13 @@
 ---
 layout: post
-title: "How Low CAT Precision Can Become an Issue"
+title: "Too Discrete to Handle: How Low CAT Precision Can Become an Issue"
 author: yakuhito
 permalink: /too-discrete-to-handle-how-low-cat
 category: blog
 section: protocols
 description: "A transparent post about an unexpected issue in the first version of Chia reward distributors, as well as the simple fix for it. A design flaw led to an uneven token distribution rate over time."
 original_url: https://blog.fireacademy.io/p/too-discrete-to-handle-how-low-cat
+image: /images/too-discrete-to-handle-how-low-cat/cover.png
 ---
 
 A few days ago, an [NFT Reward Distributor](https://github.com/Chia-Network/chips/pull/165) test [was released](https://x.com/digdotnet/status/1961449065574441198) as part of the DIG alpha deployment. The NFT distributor allows anyone to stake DataLayer Minion NFTs to continuously receive a share from a DIG token stream. This deployment is intended to test the capabilities of the reward distributor before it gets used as a means to allocate DIG mirror rewards. Fortunately (and unfortunately), the alpha test has uncovered a design flaw that leads to an uneven token distribution rate over time. This article will describe the issue, as well as what it means for minion stakers, how new puzzles will address it, and how to catch similar issues earlier in the future.
