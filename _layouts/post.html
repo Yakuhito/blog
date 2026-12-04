@@ -22,15 +22,15 @@ layout: default
   {% endif %}
 
   <p class="date">
-    Published on {{ page.date | date: "%B %e, %Y" }}
-    (<a class="plain-text" href="{{ page.url | append: '.txt' | replace: '/.txt', '.txt' }}">plain text version</a>)
+    Published on {{ page.date | date: "%B %e, %Y" }}. 
+    <a class="plain-text" href="{{ page.url | append: '.txt' | replace: '/.txt', '.txt' }}">Plain text version</a>.
   </p>
 
   {% if page.series %}
     {% assign series_posts = site.posts | where: "series", page.series | series_order %}
     {% if series_posts.size > 1 %}
     <nav class="series" aria-label="Related">
-      <p class="series-heading">Related</p>
+      <p class="series-heading">Related Posts</p>
       <ul class="posts">
         {% for item in series_posts %}
         {% unless item.url == page.url %}
