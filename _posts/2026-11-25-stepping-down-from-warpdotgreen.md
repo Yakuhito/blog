@@ -8,6 +8,7 @@ category: blog
 description: "A detailed story of the warp.green project, paired with the announcement that I am stepping down after nearly 3 years of building it and acting as its lead validator. I am incredibly proud of what we achieved, and deeply thankful to everyone who had a role in helping the project."
 section: protocols
 series: warpgreen
+last_modified_at: 2026-12-13
 ---
 **TL;DR**: I am stepping down after nearly 3 years of building warp.green and acting as its lead validator. The protocol will continue thanks to an amazing team of validators and the generous support of Chia Network, Inc., who will take over administrative duties. I am incredibly proud of what we achieved, and deeply thankful to everyone who had a role in helping the project.
 
@@ -181,6 +182,8 @@ The protocol came back online on [October 20, 2026](https://x.com/warpdotgreen/s
 At the time of writing this article, the protocol has handled 18,650+ messages, with a total volume of over 3,000,000 USDC and 623,000 XCH. Using the historical hourly price of XCH, that's more than $9,675,000 in value. Warped USDC from Base was added as a [default asset in the reference wallet](https://www.chia.net/blog/version-2-3-1-release/), [featured in official workflows demonstrating Chia's capabilities](https://www.chia.net/blog/one-market/), [used to trade carbon credits](https://www.chia.net/blog/carbon-credits-are-now-available-for-purchase-with-offers/), and slowly became the ecosystem's go-to stablecoin. Besides native assets and stablecoins, the protocol has helped move more than 45 community CATs to Base. These numbers seem surreal to me - it feels like it was only yesterday that I was iterating over the UX of the bridge or implementing an improvement for the protocol.
 
 Now that users have been made whole, the hardened signer has been running smoothly since its launch in October, and there is a clear path forward, I intend to fully step down before 2027. Validator 8 (The MIDL.DEV Team) will also be stepping down for internal (team) reasons. Eight validators will continue to steward the protocol, with Chia Network, Inc. taking over the administrative duties required to keep everything running smoothly. I thank them for both their support to date and their future support, which will let the protocol continue.
+
+Update on Dec 13, 2026: Validator 6 (tjump from XCHscan.com) will [also be removed](https://x.com/warpdotgreen/status/2132171687475228948) from the active validator set, leading to a 4-of-7 setup after the rekey.
 
 And, lastly, I would like to thank everyone who interacted with warp.green, from those helping shape it from the early days, to those helping keep everything running, and to our users. It's been a great ride.
 
